@@ -17,6 +17,8 @@ Phases are ordered by risk; each ends with something runnable.
 | 7 | phorm integration | Reload client, result display | Example repository: uploaded VES appears in `/api/get/vesids` after reload |
 | 8 | Hardening + docs | Upload limits, CSRF/headers review, backup notes, user documentation on this wiki | Security review done |
 
+Upstream dependencies: see [[Upstream Tasks|Upstream-Tasks]] - U3 before phase 6, U1 and U2 before phase 6c, U4 before phase 6d.
+
 Backlog: `ves add FILE` (raw `.ves` upload), no priority.
 
 ## Testing

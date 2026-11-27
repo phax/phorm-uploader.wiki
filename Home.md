@@ -12,6 +12,7 @@ Status: **planning** - no code yet.
 * [[Feature Mapping|Feature-Mapping]] - ph-scuba CLI command to UI page
 * [[Implementation Plan|Implementation-Plan]]
 * [[Open Questions|Open-Questions]]
+* [[Upstream Tasks|Upstream-Tasks]] - changes needed in phive, ph-schematron, ph-scuba, phorm
 
 ## Architecture Decision Records
 

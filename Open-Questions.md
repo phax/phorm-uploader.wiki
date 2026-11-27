@@ -16,14 +16,16 @@
 | Status operations | Only for VES of the selected repository, never built-in; deprecation is revertible |
 | Upload limit | Configurable, starts at 10 MB; ZIP limits via ph-commons `ZipWalkerSettings` |
 | `--allow-unknown-extension`, reload | Not exposed; reload as button plus optional auto-reload |
+| Preprocessed Schematron from a ZIP | Accepted (includes and abstract patterns resolved; hash of the original ZIP in the audit log) |
+| Single-file XSLT | Accepted: no `xsl:include` / `xsl:import` |
+| Missing in-memory conversion / ZIP resolution / deprecation revert | Tracked as [[Upstream Tasks|Upstream-Tasks]] U1 to U3 |
+| Built-in VESID list | From `GET /api/get/vesids` (IDs only) |
 | Docker image name | `phorm-uploader` |
 
 ## Open
 
 | # | Question | Impact | Current assumption |
 |---|----------|--------|--------------------|
-| 1 | Built-in phive-rules VES are listed via the phorm API, but `requires` resolves only inside one repository (phorm loader and ph-scuba VES validator) | Wizard base VES | Needs a phorm change and an accepted-requirement mechanism in the uploader; until then only same-repository VES |
-| 2 | Is it acceptable that a Schematron ZIP is stored as one preprocessed `.sch` (includes **and abstract patterns** resolved)? | Wizard B, traceability | Yes; the original ZIP hash is written to the audit log |
-| 3 | In-memory transpilation: `SchematronXsltCreator` converts files; is there an in-memory path in ph-schematron 11.x? | Wizard B | Read the source in phase 6c; fallback: temporary files in a private temp directory |
-| 4 | Which `PhiveUploader` call reverts a deprecation? | Status page | Read in phase 6 |
-| 5 | Do phorm's and the uploader's ZIP limits stay aligned? | Uploads that phorm cannot load | One shared configuration value, documented |
+| 1 | Resolving `requires` of a built-in VES: phorm and the ph-scuba validator resolve only inside one repository ([[Upstream-Tasks]] U4) | Wizard base VES | Only same-repository VES until a design is agreed |
+| 2 | Should phive's VES loader also get a resource type `zip` for Schematron, or only a reusable resolver class (U1)? | Scope of U1 | Only the reusable class |
+| 3 | Do phorm's and the uploader's ZIP limits stay aligned? | Uploads phorm cannot load | One shared configuration value, documented |

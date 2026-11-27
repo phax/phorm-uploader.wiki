@@ -46,11 +46,11 @@ The wizard does the same: the ZIP is read into memory with the same limits, and 
 * Engine choices for the transpilation: **ISO** (`iso-schematron`), **SchXslt** (`schxslt`, `SCHXSLT1`) and **SchXslt2** (`schxslt2`), default **SchXslt2**.
   The IDs and constants are from `ESchematronEngine` (ph-schematron-api). The other constants (`pure-xpath`, `pure-xslt`, `xslt`) are not offered.
 * For "Schematron as is" the same three engines are offered, default SchXslt2.
-* ph-schematron 11.x is used (the local checkout is 11.1.0-SNAPSHOT). `SchematronXsltCreator` (ph-schematron-engine-factory, `@since 11.0.0`) takes a `SchematronEngineSettings` and converts **files** (`convertFile (File, File, ErrorListener)`); an in-memory conversion has to be checked in phase 6c (the settings also carry a `URIResolver` and an `EntityResolver`).
+* ph-schematron 11.x is used (the local checkout is 11.1.0-SNAPSHOT). `SchematronXsltCreator` (ph-schematron-engine-factory, `@since 11.0.0`) takes a `SchematronEngineSettings` and converts **files** (`convertFile (File, File, ErrorListener)`); it has no in-memory entry point, so [[Upstream Tasks|Upstream-Tasks]] U2 adds one; the engine-level APIs already work on an `IReadableResource` and return a DOM `Document`.
 * **ZIP with includes (Schematron):** the VES loader of phive supports only the resource types `sch` and `xslt` for Schematron - there is no `zip` type as for the XSD.
-  A ZIP is therefore resolved *in the uploader*, in memory: `PSReader` accepts an `ISchematronIncludeResolver` (`getResolvedSchematronResource (String sHref)` returns an `IReadableResource`), which can be backed by the ZIP entries; the preprocessor (`SchematronFilePreprocessor`, "includes and abstract patterns resolved") produces one self-contained `.sch`, which is uploaded (mode "as is") or transpiled (mode "transpile").
-  Consequences: the stored `.sch` is not byte-identical to the uploaded main file (abstract patterns are resolved as well; this has to be confirmed with the owner), and the review step shows the resolved result.
-  A hand-written `.xslt` with `xsl:include` / `xsl:import` is not supported: only single-file XSLT.
+  A ZIP is therefore resolved in memory, using a reusable resolver that is to be provided by phive ([[Upstream Tasks|Upstream-Tasks]] U1; the uploader depends on it): `PSReader` accepts an `ISchematronIncludeResolver` (`getResolvedSchematronResource (String sHref)` returns an `IReadableResource`), which can be backed by the ZIP entries; the preprocessor (`SchematronFilePreprocessor`, "includes and abstract patterns resolved") produces one self-contained `.sch`, which is uploaded (mode "as is") or transpiled (mode "transpile").
+  Consequences: the stored `.sch` is not byte-identical to the uploaded main file (abstract patterns are resolved as well; accepted by the owner, the SHA-256 of the original ZIP goes to the audit log), and the review step shows the resolved result.
+  A hand-written `.xslt` with `xsl:include` / `xsl:import` is not supported (owner decision): only single-file XSLT.
 * The generated XSLT is validated by the ph-scuba XSLT validator like any upload; the ph-schematron version and the selected engine are part of the audit record, because the result depends on them.
 * Resource coordinates: `<artifact>-xsd`, `<artifact>-sch`, and `<artifact>-xslt` in the transpile mode (editable). The `-sch` artefact is not created in that mode.
 
@@ -67,7 +67,7 @@ Uploading a hand-written `.ves` (`ves add FILE`) is postponed, no priority.
 A single page per VES replaces the separate CLI commands `ves add-status`, `deprecate`, `validity`, `latest`, `latest-release`, `latest-active`:
 shows the latest / latest-release / latest-active versions, the current status (deprecation with reason and replacement, validity from/to) and the history;
 one form changes deprecation and validity dates; each change maps to the matching `PhiveUploader` call.
-A deprecation can be reverted (owner); the `PhiveUploader` call for it still has to be identified (the CLI only has `deprecate`).
+A deprecation can be reverted (owner), but `PhiveUploader` has no such method - proposed as [[Upstream Tasks|Upstream-Tasks]] U3.
 The page works only for VES of the selected repository, never for built-in rules; the VES list comes from the repository ToC, not from phorm.
 Uploading a complete `.status` file stays available as an advanced action on the same page.
 Uploading a complete `.status` file stays available as an advanced action on the same page.
