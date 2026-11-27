@@ -22,10 +22,11 @@
 | Built-in VESID list | From `GET /api/get/vesids` (IDs only) |
 | Phive Schematron ZIP scope | Reusable resolver class only |
 | ZIP limits | Separate configuration for phorm and the uploader, default values aligned (50 MB unzipped, 10,000 entries as phive's `DefaultVESLoaderXSD`) |
+| phorm-client | To be used and extended by the uploader (U5) |
 | Docker image name | `phorm-uploader` |
 
 ## Open
 
 | # | Question | Impact | Current assumption |
 |---|----------|--------|--------------------|
-| 1 | Agree on U4a (ph-scuba-phive) and U4b (phorm) for built-in `requires` ([[Upstream Tasks|Upstream-Tasks]]) | Wizard base VES from phorm | Same-repository VES only until U4a and U4b are released |
+| 1 | Built-in `requires`: Option B (resolver hook in phive, U4a-c) instead of Option A (phorm as read-only `IRepoStorage`)? See [[Upstream Tasks|Upstream-Tasks]] | Wizard base VES from phorm | Option B; same-repository VES only until U4 and U5 are released |

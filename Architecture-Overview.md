@@ -29,6 +29,7 @@ Dependency direction: phorm-uploader -> ph-scuba -> phive -> ph-diver. ph-diver 
 | Security | Users, roles, login, TOTP | ph-oton-security |
 | Service | Repository registry, upload policy (WORM), serialised writes, audit, phorm reload client | own code |
 | Uploader | Validation, upload, VES lifecycle | ph-scuba-core, ph-scuba-phive |
+| phorm access | VESID list, repository status, reload | phorm-client (to be extended, [[Upstream Tasks|Upstream-Tasks]] U5) |
 | Storage | localfs / http / aws-s3 | ph-diver-repo-config, -repo-http, -repo-s3 |
 | Host | Config, lifecycle, packaging | Spring Boot, Java 21+ |
 

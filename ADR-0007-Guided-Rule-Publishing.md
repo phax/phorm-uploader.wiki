@@ -78,6 +78,6 @@ Uploading a complete `.status` file stays available as an advanced action on the
 * There is no transaction across several files and nothing can be deleted (ADR 0003).
   A failed commit can leave uploaded resources without a VES.
   The wizard must be re-runnable: an artefact that already exists with an identical SHA-256 counts as done; a different content for an existing release version is refused.
-* **References to built-in phive-rules VES:** the uploader never validates documents, but the VES is loaded with its requirements at upload (ph-scuba-phive) and at phorm start/reload (`ExternalVESLoader`); both resolve `requires` only inside one repository.
-  A built-in `requires` therefore needs [[Upstream Tasks|Upstream-Tasks]] U4a (upload check accepts an externally confirmed requirement) and U4b (phorm resolves it against its built-ins) - without U4b phorm would fail its start or reload.
-  The VESID list comes from `GET /api/get/vesids`. Until U4a and U4b are released the wizard offers only same-repository VES.
+* **References to built-in phive-rules VES:** the VES is loaded with its requirements at upload (ph-scuba-phive) and at phorm start/reload, both from one repository storage.
+  Making phorm look like a read-only `IRepoStorage` was assessed and is not recommended (a built-in has no `.ves`); the proposal is a resolver hook in phive, see [[Upstream Tasks|Upstream-Tasks]] U4 and U5.
+  The VESID list comes from phorm via phorm-client. Until these tasks are released the wizard offers only same-repository VES.

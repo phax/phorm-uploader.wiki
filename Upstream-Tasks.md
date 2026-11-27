@@ -8,8 +8,8 @@ Each task names the blocking phase of the [[Implementation Plan|Implementation-P
 | U1 | phive | Reusable resolution of a Schematron in a ZIP | Wizard B ZIP upload (6c) | Open |
 | U2 | ph-schematron | Unified in-memory Schematron to XSLT conversion | Wizard B transpile mode (6c) | Open |
 | U3 | ph-scuba-phive (and ph-scuba-cli) | Revert a VES deprecation | VES status page (6) | Proposal |
-| U4a | ph-scuba-phive | Accept externally confirmed `requires` in the VES upload check | Base VES from phorm (6d) | Proposal |
-| U4b | phorm | Resolve `requires` against the built-in registry | Base VES from phorm (6d) | Proposal |
+| U4a-c | phive, phorm, ph-scuba-phive | Requirement resolver hook for built-in VES (Option B; Option A "phorm as `IRepoStorage`" assessed, not recommended) | Base VES from phorm (6d) | Proposal |
+| U5 | phorm-client | Admin APIs, `getRepositoryID ()`, BOM alignment | phase 7 and 6d | Open |
 
 ## U1 - phive: Schematron in ZIP (reusable)
 
@@ -42,16 +42,46 @@ Owner decision: the include resolution for a Schematron in a ZIP is provided in 
 ## U4 - built-in VES as `requires`
 
 Owner statement: the uploader never executes a validation, so it does not need to resolve a built-in VES.
-That is right for the validation itself, but the VES is *loaded* in two places that resolve `requires` inside one repository:
+Correct for the validation, but the VES is *loaded* with its requirements at upload (ph-scuba-phive `VesContentValidatorSPI`, eager) and at phorm start/reload (`ExternalVESLoader`, eager; any error aborts the startup, a failed reload keeps the previous state).
+Both resolve `requires` only from one repository storage.
 
-1. **ph-scuba-phive (upload check):** `VesContentValidatorSPI` runs `VESLoader` with eager requirement loading against the target repository (verified in the source).
-   A `requires` that points to a built-in VESID is refused at upload.
-   Proposed change (U4a): the validator accepts a requirement that is not in the repository if a caller-provided check confirms it (the uploader provides the check from the phorm list `GET /api/get/vesids`); everything else of the VES check stays.
-2. **phorm (the real blocker):** `ExternalVESLoader` creates one `VESLoader` per repository with eager requirement loading; according to phorm's CLAUDE.md any error aborts the startup, and a failed reload keeps the previous state.
-   An uploaded VES with a built-in `requires` would therefore make phorm fail at its next start or reload.
-   Proposed change (U4b): phorm resolves a requirement that is not in the repository against its built-in registry.
-   U4b must be released and deployed **before** the uploader offers built-in VES in the wizard.
+### Option A: phorm as a read-only `IRepoStorage` (owner question)
 
-Residual risks to document: the built-in VESID must exist at upload time (checked via the phorm list); a later phorm release that removes or renames it breaks the repository on reload; the reload response of phorm shows such a problem and the uploader must display it.
+What the interface needs (verified in ph-diver): `IRepoStorageBase` has three methods - `exists (RepoStorageKey)`, `read (RepoStorageKey)` returning an `IRepoStorageReadItem`, and `readHashValue (RepoStorageKey)`; `IRepoStorage` adds `getID`, `getRepoType`, `canWrite`/`write` and `canDelete`/`delete`, which a read-only implementation answers with `false` / failure.
+`RepoStorageChain` composes such storages; the chain itself is an `IRepoStorageBase`, which is what `VESLoader` takes.
+The interface is therefore small; the content is the problem:
 
-Owner decision on the IDs: only the IDs are needed, `GET /api/get/vesids` is sufficient.
+* `VESLoader` resolves a requirement by reading the **`.ves` XML** of the required VESID from the storage and building a `LoadedVES` from it (`_loadVESFromRepo`).
+  A built-in rule of phorm has no `.ves`: it is an `IValidationExecutorSet` built in Java from phive-rules (classpath XSD/Schematron, preconditions, custom code).
+* A storage would have to **synthesise** a `.ves` per built-in VESID, plus every referenced XSD/Schematron artefact with its SHA-256, and the loader would then build *new* executors from that export instead of using the real built-in ones.
+  This is only possible where a built-in can be expressed as VES at all; not verified for all 30+ standards, probably not for all.
+* A transport is needed as well: either a new phorm endpoint that serves artefacts in the layout `RepoStorageHttp` expects (not read in detail), or an in-process implementation (only works inside phorm, not for the uploader).
+* Verdict: feasible for the interface, expensive and lossy for the content. Not recommended as the primary solution.
+
+### Option B (recommended): a resolver hook in phive instead of a fake repository
+
+* The requirement is a `LoadedVES`; the built-in is an `IValidationExecutorSet`. The missing piece is an extension point in phive's `VESLoader` that resolves a requirement that is not in the repository to an `IValidationExecutorSet` supplied by the caller (name to be decided, e.g. a "built-in requirement resolver"), and a `LoadedVES` that can hold such a requirement. `LoadedVES` is a final class with a package-private constructor, so this is a change in phive, not an addition around it.
+* phorm supplies a resolver that returns its real built-in set from `AppValidator` (U4b): the executors are the real ones, no export.
+* The uploader supplies a resolver backed by the phorm VESID list (via phorm-client, U5) that returns a placeholder set, because nothing is executed (U4a). `VesContentValidatorSPI` needs a way to receive it.
+* Same hook for both sides, no artefact duplication, the namespace context / output customisation / `stopOnError` of `RequiredVES` stay in phive.
+* Not verified: how `LoadedVES.createVES ()` combines the executors of a requirement, i.e. whether the `RequiredVES` options (custom errors, `stopOnError`, partial requirements) can be applied unchanged to an executor set. To be checked when U4 is designed.
+
+### Tasks
+
+| # | Project | Change |
+|---|---------|--------|
+| U4a | phive | Requirement resolver hook in `VESLoader` / `LoadedVES` (Option B) |
+| U4b | phorm | Provide the resolver from its built-in registry; keep the "any error aborts startup" behaviour for unknown requirements |
+| U4c | ph-scuba-phive | Pass a resolver into `VesContentValidatorSPI`; the uploader sets it |
+
+U4a must be released before U4b and U4c; U4b must be deployed **before** the uploader offers built-in VES, otherwise phorm would fail its start or reload.
+Residual risks: a built-in VESID must exist at upload time; a later phorm release that removes or renames it breaks the repository on reload, so the reload result must be shown by the uploader.
+
+## U5 - phorm-client (extend and use, owner decision)
+
+Verified in `phorm-client` 1.0.1-SNAPSHOT: it covers the five validation APIs including `getAllVESIDs ()` (`PhormVESID`: VESID, name, deprecated, latest); it does **not** cover the admin APIs, and `PhormVESID` ignores the `repository` property that `ApiGetAllVESIDs` adds for VES of an external repository.
+Needed by the uploader:
+
+* `GET /api/admin/repositories` and `POST /api/admin/repositories/reload` (admin `X-Token`; the reload response lists `added` and `removed` VESIDs).
+* `PhormVESID.getRepositoryID ()` (nullable): a VESID without a repository is built-in. This makes the "only IDs" list sufficient and tells built-in and external apart.
+* Alignment of the BOMs: phorm-client's POM imports ph-schematron-bom 10.3.3 and phive-bom 12.3.2, while the uploader uses ph-schematron 11.x.
