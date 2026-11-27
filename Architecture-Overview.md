@@ -32,6 +32,11 @@ Dependency direction: phorm-uploader -> ph-scuba -> phive -> ph-diver. ph-diver 
 | Storage | localfs / http / aws-s3 | ph-diver-repo-config, -repo-http, -repo-s3 |
 | Host | Config, lifecycle, packaging | Spring Boot, Java 21+ |
 
+## Stack versions
+
+Spring Boot 4.2.0, ph-oton 10.9.0 (versions of phoss-ap), ph-schematron 11.x, Java 21+, ph-scuba and ph-diver current releases via their BOMs.
+Docker image name: `phorm-uploader`.
+
 ## Cross-cutting rules
 
 * **WORM**: see [[ADR 0003|ADR-0003-WORM-Policy]].
@@ -39,7 +44,7 @@ Dependency direction: phorm-uploader -> ph-scuba -> phive -> ph-diver. ph-diver 
 * **Secrets** only via ph-config keys / environment, never in the repository config XML or logs (the CLI pins HttpClient header and wire loggers to `info` for this reason; do the same).
 * **Audit**: every write attempt (also refused ones) is logged with user, coordinate, hash, outcome.
 * **Validation before write**: dry-run = same pipeline without the write (`isValidResource`, `--dry-run` equivalent).
-* **Request limits**: maximum upload size and ZIP walker limits configured explicitly.
+* **Request limits**: maximum upload size (configurable, default 10 MB) and ZIP walker limits (ph-commons `ZipWalkerSettings`) configured explicitly.
 
 ## Proposed code layout (not yet created)
 

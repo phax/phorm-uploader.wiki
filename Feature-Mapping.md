@@ -11,8 +11,8 @@ The UI has three layers: the guided wizard for the common case, a single VES sta
 | `upload COORDINATE FILE` | `--expected-sha256`, `--overwrite`, `--allow-unknown-extension`, `--dry-run` | Raw upload page (advanced): coordinate, file, optional expected hash, "check only" | `--overwrite` is derived from the SNAPSHOT policy (ADR 0003); unknown extensions not offered |
 | `validate FILE...` | - | Validate page (multi-file) and the dry-run step of every upload | Same validators, no write |
 | `exists`, `versions` | - | Repository browser | Versions from the ToC, ascending |
-| `ves add FILE` | `--expected-sha256`, `--overwrite`, `--dry-run` | Raw upload with a hand-written `.ves` (advanced) | Coordinate taken from the file |
-| `ves add-status FILE`, `ves deprecate`, `ves validity` | `--reason`, `--replacement`, `--from`, `--to` | **VES status page** (one page per VES, one form) | Raw `.status` upload as advanced action. Replacement must exist in the repository. Dates like `2026-01-01T00:00:00Z` |
+| `ves add FILE` | `--expected-sha256`, `--overwrite`, `--dry-run` | Postponed, no priority | Raw upload of a hand-written `.ves`, coordinate taken from the file |
+| `ves add-status FILE`, `ves deprecate`, `ves validity` | `--reason`, `--replacement`, `--from`, `--to` | **VES status page** (one page per VES, one form) | Raw `.status` upload as advanced action. Only VES of the selected repository, never built-in rules. Replacement must exist in the repository. Deprecation is revertible. Dates like `2026-01-01T00:00:00Z` |
 | `ves latest`, `latest-release`, `latest-active` | GROUP:ARTIFACT | Shown on the VES status page and in the VES list | |
 
 Additions that the CLI does not have: login/user management, audit view, "reload phorm" action with the `added` / `removed` VESIDs shown, repository status page.
