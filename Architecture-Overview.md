@@ -13,8 +13,8 @@ Everything is behind authentication.
                        │  ph-diver-repo-config (+ -http, -s3)
                        ▼
         ┌── localfs repo (shared volume) ──┐        ┌── http / aws-s3 repos
-        │                                   │        │   (not readable by phorm today)
-        ▼                                   │
+        │                                  │        │   (not readable by phorm today)
+        ▼                                  │
      phorm  <── POST /api/admin/repositories/reload (X-Token) ── phorm-uploader
    (reads localfs, toptoc=diver-xml)
 ```

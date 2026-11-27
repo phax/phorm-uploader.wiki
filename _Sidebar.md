@@ -12,3 +12,4 @@
   * [[0004 Spring Boot and ph-oton|ADR-0004-Spring-Boot-and-ph-oton]]
   * [[0005 Reuse ph-scuba|ADR-0005-Reuse-ph-scuba]]
   * [[0006 Repository configuration|ADR-0006-Repository-Configuration]]
+  * [[0007 Guided rule publishing|ADR-0007-Guided-Rule-Publishing]]

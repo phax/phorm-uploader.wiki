@@ -12,7 +12,8 @@ phoss-smp uses ph-oton-security (`LoggedInUserManager`, users, roles, user group
 * Use ph-oton-security and the ready-made user management pages of ph-oton-bootstrap5-pages.
 * No Spring Security.
 * Every page except the login is behind login; the secure servlet pattern of phoss-smp (`SecureApplicationServlet`, `SecureLoginFilter`) is the template.
-* Evaluate adopting the TOTP second factor from phoss-smp (`PageSecureUserTotp`, `SMPSecondFactorHelper`) - see [[Open Questions|Open-Questions]].
+* TOTP second factor is optional per user, based on the phoss-smp implementation (`PageSecureUserTotp`, `SMPSecondFactorHelper`).
+* Roles: `viewer` (browse), `uploader` (validate, upload, VES creation and status), `admin` (users, settings, phorm reload).
 * The logged-in user ID is passed to `PhiveUploader.setAuthor (...)`, so the VES status history shows who made a change.
 
 ## Consequences
