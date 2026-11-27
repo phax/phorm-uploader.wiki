@@ -11,7 +11,9 @@ Phases are ordered by risk; each ends with something runnable.
 | 4 | Browse | Versions, exists, hashes | Matches `scuba versions` / `exists` on the same repo |
 | 5 | Validate + upload | Upload with dry-run, expected hash, WORM policy, serialised writes, audit | Release version overwrite refused, SNAPSHOT overwrite allowed, tested |
 | 6 | VES status page | One page for add-status, deprecate, validity, latest* | Results identical to CLI on the `phorm/example-repository` |
-| 6b | Publish rules wizard | Schematron / XSD upload, VES generated and uploaded last, re-runnable ([[ADR 0007|ADR-0007-Guided-Rule-Publishing]]) | Generated VES equals the hand-written `order-rules.ves` pattern; passes `VesContentValidator` |
+| 6b | Wizard A: XSD | XSD upload, VES generated and uploaded last, re-runnable ([[ADR 0007|ADR-0007-Guided-Rule-Publishing]]) | Generated VES equals the hand-written `order.ves` pattern; passes `VesContentValidator` |
+| 6c | Wizard B: Schematron / XSLT | `.sch` as is, `.sch` transpiled (ISO / SchXslt / SchXslt2), `.xslt` as is | Generated VES equals the `order-rules.ves` pattern; transpiled result validates the same documents as the `.sch` engine |
+| 6d | Base VES from phorm API | List VESIDs from phorm; built-in `requires` only after phorm/ph-scuba changes | Decision on open question 1 |
 | 7 | phorm integration | Reload client, result display | Example repository: uploaded VES appears in `/api/get/vesids` after reload |
 | 8 | Hardening + docs | Upload limits, CSRF/headers review, backup notes, user documentation on this wiki | Security review done |
 
