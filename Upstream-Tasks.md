@@ -8,7 +8,8 @@ Each task names the blocking phase of the [[Implementation Plan|Implementation-P
 | U1 | phive | Reusable resolution of a Schematron in a ZIP | Wizard B ZIP upload (6c) | Open |
 | U2 | ph-schematron | Unified in-memory Schematron to XSLT conversion | Wizard B transpile mode (6c) | Open |
 | U3 | ph-scuba-phive (and ph-scuba-cli) | Revert a VES deprecation | VES status page (6) | Proposal |
-| U4 | phorm and ph-scuba-phive | Resolve `requires` of built-in VES | Base VES from phorm (6d) | Open, not designed |
+| U4a | ph-scuba-phive | Accept externally confirmed `requires` in the VES upload check | Base VES from phorm (6d) | Proposal |
+| U4b | phorm | Resolve `requires` against the built-in registry | Base VES from phorm (6d) | Proposal |
 
 ## U1 - phive: Schematron in ZIP (reusable)
 
@@ -20,7 +21,7 @@ Owner decision: the include resolution for a Schematron in a ZIP is provided in 
   * `PSReader` accepts an `ISchematronIncludeResolver` (`IReadableResource getResolvedSchematronResource (String sHref)`), `SchematronFilePreprocessor` produces a Schematron with includes and abstract patterns resolved.
 * Proposed scope: a phive class that takes a ZIP (as bytes / stream), the main `.sch` path and the limits, resolves includes from the ZIP entries in memory and returns the preprocessed, self-contained Schematron.
   The ZIP handling (path unification, duplicate entries, limits) should be shared with `DefaultVESLoaderXSD` instead of copied.
-* Open: whether phive's VES loader should also accept a resource type `zip` for Schematron (the uploader does not need it, it uploads the preprocessed `.sch`) - see [[Open Questions|Open-Questions]].
+* Scope decided (owner): only the reusable resolver class, no `zip` resource type for Schematron; the result is always one resolved, transpiled XSLT file or one preprocessed `.sch`.
 
 ## U2 - ph-schematron: in-memory conversion
 
@@ -40,6 +41,17 @@ Owner decision: the include resolution for a Schematron in a ZIP is provided in 
 
 ## U4 - built-in VES as `requires`
 
-The list of built-in VESIDs is available from phorm (`GET /api/get/vesids`, IDs are sufficient, owner decision).
-Resolving them is not: phorm's `ExternalVESLoader` and the ph-scuba VES validator resolve `requires` inside one repository.
-A design (phorm fallback to its built-in registry; acceptance of such a requirement in the uploader's validation) has to be agreed first.
+Owner statement: the uploader never executes a validation, so it does not need to resolve a built-in VES.
+That is right for the validation itself, but the VES is *loaded* in two places that resolve `requires` inside one repository:
+
+1. **ph-scuba-phive (upload check):** `VesContentValidatorSPI` runs `VESLoader` with eager requirement loading against the target repository (verified in the source).
+   A `requires` that points to a built-in VESID is refused at upload.
+   Proposed change (U4a): the validator accepts a requirement that is not in the repository if a caller-provided check confirms it (the uploader provides the check from the phorm list `GET /api/get/vesids`); everything else of the VES check stays.
+2. **phorm (the real blocker):** `ExternalVESLoader` creates one `VESLoader` per repository with eager requirement loading; according to phorm's CLAUDE.md any error aborts the startup, and a failed reload keeps the previous state.
+   An uploaded VES with a built-in `requires` would therefore make phorm fail at its next start or reload.
+   Proposed change (U4b): phorm resolves a requirement that is not in the repository against its built-in registry.
+   U4b must be released and deployed **before** the uploader offers built-in VES in the wizard.
+
+Residual risks to document: the built-in VESID must exist at upload time (checked via the phorm list); a later phorm release that removes or renames it breaks the repository on reload; the reload response of phorm shows such a problem and the uploader must display it.
+
+Owner decision on the IDs: only the IDs are needed, `GET /api/get/vesids` is sufficient.

@@ -55,7 +55,8 @@ The wizard does the same: the ZIP is read into memory with the same limits, and 
 * Resource coordinates: `<artifact>-xsd`, `<artifact>-sch`, and `<artifact>-xslt` in the transpile mode (editable). The `-sch` artefact is not created in that mode.
 
 **Limits** (configurable): upload size starts at 10 MB. ZIPs are walked with `ZipWalkerSettings` of ph-commons (entry count, total uncompressed bytes, nesting depth).
-phive's loader has its own limits when phorm loads the ZIP (`DefaultVESLoaderXSD`: 50 MB unzipped, 10,000 entries by default, changeable via static setters); the uploader limits must not allow something phorm will refuse to load.
+phive's loader has its own limits when phorm loads the ZIP (`DefaultVESLoaderXSD`: 50 MB unzipped, 10,000 entries by default, changeable via static setters).
+The uploader has its own configuration (owner decision); its defaults are aligned with these values, and an operator who lowers phorm's limits must lower the uploader's too.
 
 ### 2. Raw upload (advanced path)
 
@@ -77,8 +78,6 @@ Uploading a complete `.status` file stays available as an advanced action on the
 * There is no transaction across several files and nothing can be deleted (ADR 0003).
   A failed commit can leave uploaded resources without a VES.
   The wizard must be re-runnable: an artefact that already exists with an identical SHA-256 counts as done; a different content for an existing release version is refused.
-* **References to built-in phive-rules VES:** listing them via the phorm API is possible, but using them is not yet.
-  phorm's `ExternalVESLoader` creates one `VESLoader` per repository storage with eager requirement loading, and `VesContentValidatorSPI` in ph-scuba-phive does the same against the target repository.
-  A `requires` that points to a built-in VESID is therefore refused by the upload validation and would fail the phorm reload.
-  Making this work needs (a) a change in phorm so that requirements fall back to its built-in registry and (b) a way for the uploader to accept such a requirement (a change in ph-scuba-phive or its own check against the phorm API).
-  Both are not designed yet (tracked in [[Open Questions|Open-Questions]]); the wizard offers only same-repository VES until then.
+* **References to built-in phive-rules VES:** the uploader never validates documents, but the VES is loaded with its requirements at upload (ph-scuba-phive) and at phorm start/reload (`ExternalVESLoader`); both resolve `requires` only inside one repository.
+  A built-in `requires` therefore needs [[Upstream Tasks|Upstream-Tasks]] U4a (upload check accepts an externally confirmed requirement) and U4b (phorm resolves it against its built-ins) - without U4b phorm would fail its start or reload.
+  The VESID list comes from `GET /api/get/vesids`. Until U4a and U4b are released the wizard offers only same-repository VES.

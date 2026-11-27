@@ -20,12 +20,12 @@
 | Single-file XSLT | Accepted: no `xsl:include` / `xsl:import` |
 | Missing in-memory conversion / ZIP resolution / deprecation revert | Tracked as [[Upstream Tasks|Upstream-Tasks]] U1 to U3 |
 | Built-in VESID list | From `GET /api/get/vesids` (IDs only) |
+| Phive Schematron ZIP scope | Reusable resolver class only |
+| ZIP limits | Separate configuration for phorm and the uploader, default values aligned (50 MB unzipped, 10,000 entries as phive's `DefaultVESLoaderXSD`) |
 | Docker image name | `phorm-uploader` |
 
 ## Open
 
 | # | Question | Impact | Current assumption |
 |---|----------|--------|--------------------|
-| 1 | Resolving `requires` of a built-in VES: phorm and the ph-scuba validator resolve only inside one repository ([[Upstream-Tasks]] U4) | Wizard base VES | Only same-repository VES until a design is agreed |
-| 2 | Should phive's VES loader also get a resource type `zip` for Schematron, or only a reusable resolver class (U1)? | Scope of U1 | Only the reusable class |
-| 3 | Do phorm's and the uploader's ZIP limits stay aligned? | Uploads phorm cannot load | One shared configuration value, documented |
+| 1 | Agree on U4a (ph-scuba-phive) and U4b (phorm) for built-in `requires` ([[Upstream Tasks|Upstream-Tasks]]) | Wizard base VES from phorm | Same-repository VES only until U4a and U4b are released |
