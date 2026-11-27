@@ -1,1 +1,18 @@
 Welcome to the phorm-uploader wiki!
+
+**phorm-uploader** is a web UI to maintain a custom [phorm](https://github.com/phax/phorm) validation-rule repository.
+It offers the functionality of the `ph-scuba` command line client, but only to authenticated users.
+It is a Spring Boot application (Java 21+) with a [ph-oton](https://github.com/phax/ph-oton) / ph-oton-bootstrap5 user interface.
+
+Status: **planning** - no code yet.
+
+## Planning
+
+* [[Architecture Overview|Architecture-Overview]]
+* [[Feature Mapping|Feature-Mapping]] - ph-scuba CLI command to UI page
+* [[Implementation Plan|Implementation-Plan]]
+* [[Open Questions|Open-Questions]]
+
+## Architecture Decision Records
+
+* [[Decision Records|Architecture-Decision-Records]]
