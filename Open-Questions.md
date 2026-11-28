@@ -31,7 +31,7 @@
 | Clone as new version | Yes, named "form prefill" |
 | Deprecation view | Yes, on the status page |
 | Reload feedback | Yes: `added` / `removed` VESIDs after commit |
-| Health | `/ping` and `/ready` like phoss-smp (semantics to define in phase 8) |
+| Health | `/ping` = health check, `/ready` = readiness check, like phoss-smp (what `/ready` verifies is to define in phase 8) |
 | Read-only API token for CI | Not wanted for now: would need a mock phorm in CI and starts a general REST API topic |
 
 ## Open
