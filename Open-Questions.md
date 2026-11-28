@@ -24,9 +24,16 @@
 | ZIP limits | Separate configuration for phorm and the uploader, default values aligned (50 MB unzipped, 10,000 entries as phive's `DefaultVESLoaderXSD`) |
 | phorm-client | To be used and extended by the uploader (U5) |
 | Docker image name | `phorm-uploader` |
+| Dry-run preview, pre-flight validation | Yes: wizards show files, hashes and existing/new status, and validate before the commit |
+| Test a rule before upload | No: would need a temporary second phorm repository with delete rights |
+| Audit | Use the audit support of ph-oton |
+| Version suggestion | Yes: next major, minor and micro |
+| Clone as new version | Yes, named "form prefill" |
+| Deprecation view | Yes, on the status page |
+| Reload feedback | Yes: `added` / `removed` VESIDs after commit |
+| Health | `/ping` and `/ready` like phoss-smp (semantics to define in phase 8) |
+| Read-only API token for CI | Not wanted for now: would need a mock phorm in CI and starts a general REST API topic |
 
 ## Open
 
-| # | Question | Impact | Current assumption |
-|---|----------|--------|--------------------|
-| 1 | Built-in `requires`: Option B (resolver hook in phive, U4a-c) instead of Option A (phorm as read-only `IRepoStorage`)? See [[Upstream Tasks|Upstream-Tasks]] | Wizard base VES from phorm | Option B; same-repository VES only until U4 and U5 are released |
+None.

@@ -9,17 +9,19 @@ Phases are ordered by risk; each ends with something runnable.
 | 2 | Security | Login, roles, user management, optional TOTP | Anonymous access to any secure page impossible (test) |
 | 3 | Repository registry | Read ph-diver repo config, open repos, repository status page | localfs, http, aws-s3 repositories listed; non-writable ones marked |
 | 4 | Browse | Versions, exists, hashes | Matches `scuba versions` / `exists` on the same repo |
-| 5 | Validate + upload | Upload with dry-run, expected hash, WORM policy, serialised writes, audit | Release version overwrite refused, SNAPSHOT overwrite allowed, tested |
-| 6 | VES status page | One page for add-status, deprecate, validity, latest* | Results identical to CLI on the `phorm/example-repository` |
-| 6b | Wizard A: XSD | `.xsd` or ZIP with `main`, in-memory include check via the phive loader, VES generated and uploaded last, re-runnable ([[ADR 0007|ADR-0007-Guided-Rule-Publishing]]) | Generated VES equals the hand-written `order.ves` pattern; passes `VesContentValidator` |
+| 5 | Validate + upload | Upload with dry-run, expected hash, WORM policy, serialised writes, audit via the ph-oton audit support | Release version overwrite refused, SNAPSHOT overwrite allowed, tested |
+| 6 | VES status page | One page for add-status, deprecate, revert deprecation, validity, latest*; deprecation view (deprecated VES, validity dates, active VES that still `requires` a deprecated one) | Results identical to CLI on the `phorm/example-repository` |
+| 6b | Wizard A: XSD | `.xsd` or ZIP with `main`, in-memory include check via the phive loader, VES generated and uploaded last, re-runnable, dry-run preview and pre-flight validation before the commit, version suggestion (major / minor / micro), form prefill from an existing VES ([[ADR 0007|ADR-0007-Guided-Rule-Publishing]]) | Generated VES equals the hand-written `order.ves` pattern; passes `VesContentValidator` |
 | 6c | Wizard B: Schematron / XSLT | `.sch` or ZIP (includes resolved in memory), `.sch` as is, `.sch` transpiled (ISO / SchXslt / SchXslt2), `.xslt` as is | Generated VES equals the `order-rules.ves` pattern; transpiled result validates the same documents as the `.sch` engine |
-| 6d | Base VES from phorm API | List VESIDs from phorm; built-in `requires` only after phorm/ph-scuba changes | Decision on open question 1 |
-| 7 | phorm integration | Reload client, result display | Example repository: uploaded VES appears in `/api/get/vesids` after reload |
-| 8 | Hardening + docs | Upload limits, CSRF/headers review, backup notes, user documentation on this wiki | Security review done |
+| 6d | Base VES from phorm API | List VESIDs from phorm; built-in `requires` through the phive resolver hook (U4a-c, done) | Uploaded VES with built-in `requires` passes `VesContentValidator` and loads in phorm |
+| 7 | phorm integration | Reload client, result display of `added` / `removed` VESIDs after every commit | Example repository: uploaded VES appears in `/api/get/vesids` after reload |
+| 8 | Hardening + docs | `/ping` and `/ready` endpoints (modelled on phoss-smp), upload limits, CSRF/headers review, backup notes, user documentation on this wiki | Security review done |
 
-Upstream dependencies: see [[Upstream Tasks|Upstream-Tasks]] - U3 before phase 6, U1 and U2 before phase 6c, U4 before phase 6d.
+Upstream dependencies: see [[Upstream Tasks|Upstream-Tasks]] - all resolved except U2 (needed before the transpile mode of phase 6c).
 
 Backlog: `ves add FILE` (raw `.ves` upload), no priority.
+
+Not planned: testing a rule against a sample document before upload (needs a temporary second phorm repository with delete rights, conflicts with WORM); read-only API token for CI (would open a general REST API topic, not wanted for now).
 
 ## Testing
 

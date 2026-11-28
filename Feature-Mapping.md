@@ -15,7 +15,7 @@ The UI has three layers: the guided wizard for the common case, a single VES sta
 | `ves add-status FILE`, `ves deprecate`, `ves validity` | `--reason`, `--replacement`, `--from`, `--to` | **VES status page** (one page per VES, one form) | Raw `.status` upload as advanced action. Only VES of the selected repository, never built-in rules. Replacement must exist in the repository. Deprecation is revertible. Dates like `2026-01-01T00:00:00Z` |
 | `ves latest`, `latest-release`, `latest-active` | GROUP:ARTIFACT | Shown on the VES status page and in the VES list | |
 
-Additions that the CLI does not have: login/user management, audit view, "reload phorm" action with the `added` / `removed` VESIDs shown, repository status page.
+Additions that the CLI does not have: login/user management, audit view, "reload phorm" action with the `added` / `removed` VESIDs shown (also automatically after a commit), repository status page, deprecation view, version suggestion and form prefill in the wizards, `/ping` and `/ready`.
 
 ## Intentionally not offered
 
