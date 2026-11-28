@@ -1,15 +1,15 @@
 # Upstream Tasks
 
 Changes in other projects that this project depends on.
-Each task names the blocking phase of the [[Implementation Plan|Implementation-Plan]]; the Status column links the GitHub issue (created 2026-11-27); none of them is started.
+Each task names the blocking phase of the [[Implementation Plan|Implementation-Plan]]; the Status column links the GitHub issue (created 2026-11-27) and the state as of 2026-11-28.
 
 | # | Project | Task | Blocks | Status |
 |---|---------|------|--------|--------|
-| U1 | phive | Reusable resolution of a Schematron in a ZIP | Wizard B ZIP upload (6c) | [phive#40](https://github.com/phax/phive/issues/40) |
-| U2 | ph-schematron | Unified in-memory Schematron to XSLT conversion | Wizard B transpile mode (6c) | [ph-schematron#205](https://github.com/phax/ph-schematron/issues/205) |
-| U3 | ph-scuba-phive (and ph-scuba-cli) | Revert a VES deprecation | VES status page (6) | [ph-scuba#2](https://github.com/phax/ph-scuba/issues/2) |
-| U4a-c | phive, phorm, ph-scuba-phive | Requirement resolver hook for built-in VES (Option B; Option A "phorm as `IRepoStorage`" assessed, not recommended) | Base VES from phorm (6d) | [phive#41](https://github.com/phax/phive/issues/41) (U4a), [phorm#24](https://github.com/phax/phorm/issues/24) (U4b), [ph-scuba#3](https://github.com/phax/ph-scuba/issues/3) (U4c) |
-| U5 | phorm-client | Admin APIs, `getRepositoryID ()`, BOM alignment | phase 7 and 6d | [phorm-client#1](https://github.com/phax/phorm-client/issues/1) |
+| U1 | phive | Reusable resolution of a Schematron in a ZIP | Wizard B ZIP upload (6c) | Resolved: [phive#40](https://github.com/phax/phive/issues/40) (phive 12.4.0) |
+| U2 | ph-schematron | Unified in-memory Schematron to XSLT conversion | Wizard B transpile mode (6c) | Resolved (owner, 2026-11-28): [ph-schematron#205](https://github.com/phax/ph-schematron/issues/205) |
+| U3 | ph-scuba-phive (and ph-scuba-cli) | Revert a VES deprecation | VES status page (6) | Open: [ph-scuba#2](https://github.com/phax/ph-scuba/issues/2) |
+| U4a-c | phive, phorm, ph-scuba-phive | Requirement resolver hook for built-in VES (Option B; Option A "phorm as `IRepoStorage`" assessed, not recommended) | Base VES from phorm (6d) | [phive#41](https://github.com/phax/phive/issues/41) (U4a, resolved), [phorm#24](https://github.com/phax/phorm/issues/24) (U4b, open), [ph-scuba#3](https://github.com/phax/ph-scuba/issues/3) (U4c, open) |
+| U5 | phorm-client | Admin APIs, `getRepositoryID ()`, BOM alignment | phase 7 and 6d | Resolved (owner, 2026-11-28): [phorm-client#1](https://github.com/phax/phorm-client/issues/1) |
 
 ## U1 - phive: Schematron in ZIP (reusable)
 
