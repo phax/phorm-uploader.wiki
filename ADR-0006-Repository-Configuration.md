@@ -17,3 +17,14 @@ Writing needs `writable="true"` in the definition.
 * Same handling as the CLI: `verifyHash(true)`, `deletable(false)`; `ConfiguredRepoStorage` is closed after use or at shutdown.
 * Repository config is read-only in the UI (no editing of the XML in v1).
 * The phorm reload target (URL + admin token, ADR 0001) is configured per repository in the application configuration, not in the ph-diver XML.
+
+## Implementation (phase 3)
+
+* Config key `webapp.repository.config`: path to the ph-diver repository configuration XML, resolved against the working directory.
+* The registry loads on startup and on demand (admin reload button on the Repositories page, audit-logged).
+* Each repository is opened separately, as the CLI does (`verifyHash (true)`, `deletable (false)`); a broken repository shows its error and the others stay open.
+  No configuration, a missing file or an unparseable file does not stop the application.
+* A missing `localfs` directory is reported as an error and never created.
+* Readable / writable: `localfs` is checked against the operating system; `http` and `aws-s3` show "Not verified" (no network access while loading).
+* No secrets in the UI or logs; URL locations are shown without user info, query and fragment.
+* Open: a reload closes the old storages immediately; once uploads exist, the per-repository write lock must prevent closing a storage in use.

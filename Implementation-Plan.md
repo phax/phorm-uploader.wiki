@@ -7,7 +7,7 @@ Phases are ordered by risk; each ends with something runnable.
 | 0 | Wiring Spring Boot + ph-oton ([[ADR 0004|ADR-0004-Spring-Boot-and-ph-oton]]) | Login page in an executable JAR | Acceptance criteria of ADR 0004 met - **done** |
 | 1 | Skeleton | Maven project (parent `com.helger:parent-pom`, BOMs for ph-oton, ph-scuba, ph-diver), license header check, CI, Dockerfile | `mvn clean install` green on Java 21 - **done** (CI not yet) |
 | 2 | Security | Login, roles, user management, optional TOTP | Anonymous access to any secure page impossible (test) - **done** except optional TOTP |
-| 3 | Repository registry | Read ph-diver repo config, open repos, repository status page | localfs, http, aws-s3 repositories listed; non-writable ones marked |
+| 3 | Repository registry | Read ph-diver repo config, open repos, repository status page | localfs, http, aws-s3 repositories listed; non-writable ones marked - **done** (optional active probe for http/aws-s3 in phase 4) |
 | 4 | Browse | Versions, exists, hashes | Matches `scuba versions` / `exists` on the same repo |
 | 5 | Validate + upload | Upload with dry-run, expected hash, WORM policy, serialised writes, audit via the ph-oton audit support | Release version overwrite refused, SNAPSHOT overwrite allowed, tested |
 | 6 | VES status page | One page for add-status, deprecate, revert deprecation, validity, latest*; deprecation view (deprecated VES, validity dates, active VES that still `requires` a deprecated one) | Results identical to CLI on the `phorm/example-repository` |
