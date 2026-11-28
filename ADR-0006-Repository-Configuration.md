@@ -20,7 +20,7 @@ Writing needs `writable="true"` in the definition.
 
 ## Implementation (phase 3)
 
-* Config key `webapp.repository.config`: path to the ph-diver repository configuration XML, resolved against the working directory.
+* Config key `phorm.uploader.repository.config`: path to the ph-diver repository configuration XML, resolved against the working directory.
 * The registry loads on startup and on demand (admin reload button on the Repositories page, audit-logged).
 * Each repository is opened separately, as the CLI does (`verifyHash (true)`, `deletable (false)`); a broken repository shows its error and the others stay open.
   No configuration, a missing file or an unparseable file does not stop the application.
