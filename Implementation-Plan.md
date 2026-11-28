@@ -17,7 +17,7 @@ Phases are ordered by risk; each ends with something runnable.
 | 7 | phorm integration | Reload client, result display of `added` / `removed` VESIDs after every commit | Example repository: uploaded VES appears in `/api/get/vesids` after reload |
 | 8 | Hardening + docs | `/ping` (health check) and `/ready` (readiness check) endpoints, modelled on phoss-smp, upload limits, CSRF/headers review, backup notes, user documentation on this wiki | Security review done |
 
-Upstream dependencies: see [[Upstream Tasks|Upstream-Tasks]] - all resolved except U2 (needed before the transpile mode of phase 6c).
+Upstream dependencies: see [[Upstream Tasks|Upstream-Tasks]] - all resolved.
 
 Backlog: `ves add FILE` (raw `.ves` upload), no priority.
 

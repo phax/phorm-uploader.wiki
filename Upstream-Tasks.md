@@ -6,7 +6,7 @@ Each task names the blocking phase of the [[Implementation Plan|Implementation-P
 | # | Project | Task | Blocks | Status |
 |---|---------|------|--------|--------|
 | U1 | phive | Reusable resolution of a Schematron in a ZIP | Wizard B ZIP upload (6c) | Resolved: [phive#40](https://github.com/phax/phive/issues/40) (phive 12.4.0) |
-| U2 | ph-schematron | Unified in-memory Schematron to XSLT conversion | Wizard B transpile mode (6c) | Resolved (owner, 2026-11-28): [ph-schematron#205](https://github.com/phax/ph-schematron/issues/205) |
+| U2 | ph-schematron | Unified in-memory Schematron to XSLT conversion | Wizard B transpile mode (6c) | Resolved: [ph-schematron#205](https://github.com/phax/ph-schematron/issues/205) (commit `7b9aed04`) |
 | U3 | ph-scuba-phive (and ph-scuba-cli) | Revert a VES deprecation | VES status page (6) | Resolved: [ph-scuba#2](https://github.com/phax/ph-scuba/issues/2) (commit `44bffc0`) |
 | U4a-c | phive, phorm, ph-scuba-phive | Requirement resolver hook for built-in VES (Option B; Option A "phorm as `IRepoStorage`" assessed, not recommended) | Base VES from phorm (6d) | [phive#41](https://github.com/phax/phive/issues/41) (U4a, resolved), [phorm#24](https://github.com/phax/phorm/issues/24) (U4b, resolved, commit `15e2410`), [ph-scuba#3](https://github.com/phax/ph-scuba/issues/3) (U4c, resolved, commit `44bffc0`) |
 | U5 | phorm-client | Admin APIs, `getRepositoryID ()`, BOM alignment | phase 7 and 6d | Resolved: [phorm-client#1](https://github.com/phax/phorm-client/issues/1) (commit `1b92799`) |
