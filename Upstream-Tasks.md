@@ -10,8 +10,8 @@ Each task names the blocking phase of the [[Implementation Plan|Implementation-P
 | U3 | ph-scuba-phive (and ph-scuba-cli) | Revert a VES deprecation | VES status page (6) | Resolved: [ph-scuba#2](https://github.com/phax/ph-scuba/issues/2) (commit `44bffc0`) |
 | U4a-c | phive, phorm, ph-scuba-phive | Requirement resolver hook for built-in VES (Option B; Option A "phorm as `IRepoStorage`" assessed, not recommended) | Base VES from phorm (6d) | [phive#41](https://github.com/phax/phive/issues/41) (U4a, resolved), [phorm#24](https://github.com/phax/phorm/issues/24) (U4b, resolved, commit `15e2410`), [ph-scuba#3](https://github.com/phax/ph-scuba/issues/3) (U4c, resolved, commit `44bffc0`) |
 | U5 | phorm-client | Admin APIs, `getRepositoryID ()`, BOM alignment | phase 7 and 6d | Resolved: [phorm-client#1](https://github.com/phax/phorm-client/issues/1) (commit `1b92799`) |
-| U6 | phorm | Readiness API `GET /ready` (phorm has only `/ping` and `/status`) | phase 8 (phorm status on the status page) | Open: [phorm#26](https://github.com/phax/phorm/issues/26) |
-| U7 | phorm-client | `isReady ()` for the phorm readiness API | phase 8 | Open: [phorm-client#2](https://github.com/phax/phorm-client/issues/2) |
+| U6 | phorm | Readiness API `GET /ready` (phorm has only `/ping` and `/status`) | phase 8 (phorm status on the status page) | Resolved: [phorm#26](https://github.com/phax/phorm/issues/26) (commit `0d9a590`) |
+| U7 | phorm-client | `isReady ()` for the phorm readiness API | phase 8 | Resolved: [phorm-client#2](https://github.com/phax/phorm-client/issues/2) (commit `73ea81e`) |
 
 ## U1 - phive: Schematron in ZIP (reusable)
 
