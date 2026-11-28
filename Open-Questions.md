@@ -31,9 +31,11 @@
 | Clone as new version | Yes, named "form prefill" |
 | Deprecation view | Yes, on the status page |
 | Reload feedback | Yes: `added` / `removed` VESIDs after commit |
-| Health | `/ping` = health check, `/ready` = readiness check, like phoss-smp (what `/ready` verifies is to define in phase 8) |
+| Health | `/ping` = health check, `/ready` = readiness check, like phoss-smp (what `/ready` verifies: open question 1) |
 | Read-only API token for CI | Not wanted for now: would need a mock phorm in CI and starts a general REST API topic |
 
 ## Open
 
-None.
+| # | Question | Impact | Current assumption |
+|---|----------|--------|--------------------|
+| 1 | What does `/ready` verify? | Phase 8 | Ready when (a) the repository configuration was read and at least one repository is open and (b) the user and audit data of ph-oton is usable. Not part of it: phorm reachability (the uploader can write without phorm; coupling to it would take the uploader out of rotation during a phorm outage, the pattern the [phoss-smp readiness page](https://github.com/phax/phoss-smp/wiki/Readiness-API) warns against) and the writability of individual repositories (shown on the repository status page). Time limit configurable, JSON `{"ready":true/false}` with HTTP 200/503, no reason disclosed. phorm's own readiness (U6, U7) is shown on the status page |
