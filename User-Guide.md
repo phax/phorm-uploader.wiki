@@ -3,6 +3,14 @@
 Log in at `/secure`.
 What you see depends on your role: `viewer` reads, `uploader` additionally publishes and changes status, `publisher` additionally reloads phorm, `admin` additionally manages users and sees the Administration menu.
 
+## Language
+
+The application is available in German and English (default: English).
+Switch with the links "Deutsch" and "English" in the header; the choice is remembered for the session.
+The pages of the administration (ph-oton) follow the same language.
+Messages that come from the libraries (for example the findings of the content check of a file) are shown in English in both languages.
+Design: [[ADR 0008|ADR-0008-Bilingual-UI-Texts]].
+
 ## Pages
 
 | Page | Role | Purpose |

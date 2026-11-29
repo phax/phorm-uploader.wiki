@@ -30,6 +30,11 @@ Not planned: testing a rule against a sample document before upload (needs a tem
 * Cross-check with the CLI: same input, same repository content.
 * HTTP/S3: tests with the embedded Jetty approach of ph-diver-repo-http; S3 via a local emulator (to decide).
 
+## Bilingual user interface
+
+German and English texts for all own pages, the menu, the header and the messages of the services, with the text enums of [[ADR 0008|ADR-0008-Bilingual-UI-Texts]] - **done** (2026-11-30).
+The text enums are checked by `TextEnumsTest`; every page has a test with `locale=de_DE`.
+
 ## Documentation duties
 
 Keep this wiki in sync (Home, Sidebar); add `News-and-noteworthy` once the first version number exists.
