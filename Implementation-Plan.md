@@ -14,10 +14,10 @@ Phases are ordered by risk; each ends with something runnable.
 | 6b | Wizard A: XSD | `.xsd` or ZIP with `main`, in-memory include check via the phive loader, VES generated and uploaded last, re-runnable, dry-run preview and pre-flight validation before the commit, version suggestion (major / minor / micro), form prefill from an existing VES ([[ADR 0007\|ADR-0007-Guided-Rule-Publishing]]) | Generated VES equals the hand-written `order.ves` pattern; passes `VesContentValidator` |
 | 6c | Wizard B: Schematron / XSLT | `.sch` or ZIP (includes resolved in memory), `.sch` as is, `.sch` transpiled (ISO / SchXslt / SchXslt2), `.xslt` as is | Generated VES equals the `order-rules.ves` pattern; transpiled result validates the same documents as the `.sch` engine |
 | 6d | Base VES from phorm API | List VESIDs from phorm; built-in `requires` through the phive resolver hook (U4a-c, done) | Uploaded VES with built-in `requires` passes `VesContentValidator` and loads in phorm |
-| 7 | phorm integration | Reload client, result display of `added` / `removed` VESIDs after every commit | Example repository: uploaded VES appears in `/api/get/vesids` after reload |
+| 7 | phorm integration | Reload client, result display of `added` / `removed` VESIDs after every commit; configuration property `phorm.uploader.phorm.max-response-size` (default 10 MB, passed to phorm-client, U8) | Example repository: uploaded VES appears in `/api/get/vesids` after reload |
 | 8 | Hardening + docs | `/ping` (health check) and `/ready` (readiness check) endpoints, modelled on phoss-smp, upload limits, CSRF/headers review, backup notes, user documentation on this wiki | Security review done |
 
-Upstream dependencies: see [[Upstream Tasks|Upstream-Tasks]] - all resolved.
+Upstream dependencies: see [[Upstream Tasks|Upstream-Tasks]] - all resolved except U8 (phase 7).
 
 Backlog: `ves add FILE` (raw `.ves` upload), no priority.
 

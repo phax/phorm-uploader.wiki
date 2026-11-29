@@ -12,6 +12,7 @@ Each task names the blocking phase of the [[Implementation Plan|Implementation-P
 | U5 | phorm-client | Admin APIs, `getRepositoryID ()`, BOM alignment | phase 7 and 6d | Resolved: [phorm-client#1](https://github.com/phax/phorm-client/issues/1) (commit `1b92799`) |
 | U6 | phorm | Readiness API `GET /ready` (phorm has only `/ping` and `/status`) | phase 8 (phorm status on the status page) | Resolved: [phorm#26](https://github.com/phax/phorm/issues/26) (commit `0d9a590`) |
 | U7 | phorm-client | `isReady ()` for the phorm readiness API | phase 8 | Resolved: [phorm-client#2](https://github.com/phax/phorm-client/issues/2) (commit `73ea81e`) |
+| U8 | phorm-client | Maximum response size (default 10 MB) instead of the deprecated `EntityUtils.toByteArray` | phase 7 (the uploader sets it from `phorm.uploader.phorm.max-response-size`) | Open: [phorm-client#3](https://github.com/phax/phorm-client/issues/3) |
 
 ## U1 - phive: Schematron in ZIP (reusable)
 
