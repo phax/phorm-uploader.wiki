@@ -22,7 +22,7 @@
 | Built-in VESID list | From `GET /api/get/vesids` (IDs only) |
 | Phive Schematron ZIP scope | Reusable resolver class only |
 | ZIP limits | Separate configuration for phorm and the uploader, default values aligned (50 MB unzipped, 10,000 entries as phive's `DefaultVESLoaderXSD`) |
-| phorm-client | To be used and extended by the uploader (U5) |
+| phorm-client | Used and extended by the uploader (U5); release 1.1.0 is used |
 | Docker image name | `phorm-uploader` |
 | Dry-run preview, pre-flight validation | Yes: wizards show files, hashes and existing/new status, and validate before the commit |
 | Test a rule before upload | No: would need a temporary second phorm repository with delete rights |
@@ -55,7 +55,7 @@
 | 16 | Reload role: `uploader` (current) or admin only? | phorm reload | `uploader`: non-destructive, and they just published |
 | 17 | Must the uploader's repository IDs match phorm's? phorm reloads all repositories with one call; the mapping is a plain list `phorm.uploader.phorm.repositories` of phorm-backed repositories | phorm reload | Plain list, phorm repository ID shown for information |
 | 18 | `auto-reload=true` with an empty `repositories` list reloads nothing (the page says why); alternative: treat all repositories as phorm-backed | phorm reload | Reload nothing |
-| 19 | The phase 7 exit criterion (uploaded VES appears in `/api/get/vesids` after reload) is tested only against a fake phorm | Phase 7 | Verify against a real phorm before the first release |
+| 19 | The phase 7 exit criterion (uploaded VES appears in `/api/get/vesids` after reload) is tested only against a fake phorm | Phase 7 | Verify against a real phorm 3.0.0 (released) before the first release |
 | 20 | Referrer policy is `same-origin` (conservative guess); `no-referrer` or `strict-origin-when-cross-origin` instead? | Phase 8 | `same-origin` |
 | 21 | Validate and probe forms also require the CSRF token, although they write nothing | Phase 8 | Uniform rule |
 | 22 | CI runs the full test suite on pull requests (about a minute) | CI | Full suite |

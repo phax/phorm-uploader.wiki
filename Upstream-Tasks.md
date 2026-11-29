@@ -1,7 +1,8 @@
 # Upstream Tasks
 
 Changes in other projects that this project depends on.
-Each task names the blocking phase of the [[Implementation Plan|Implementation-Plan]]; the Status column links the GitHub issue (created 2026-11-27) and the state as of 2026-11-28.
+Each task names the blocking phase of the [[Implementation Plan|Implementation-Plan]]; the Status column links the GitHub issue (created 2026-11-27) and the state as of 2026-11-29.
+phorm 3.0.0 and phorm-client 1.1.0 are released (2026-11-29); the uploader uses phorm-client 1.1.0 (no longer a SNAPSHOT).
 
 | # | Project | Task | Blocks | Status |
 |---|---------|------|--------|--------|
