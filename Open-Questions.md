@@ -5,6 +5,7 @@
 | Question | Decision |
 |----------|----------|
 | `.status` files and WORM | Exempt, mutable by definition ([[ADR 0003\|ADR-0003-WORM-Policy]]) |
+| Extension casing | Lowercased in the repository key (`My.XSD` becomes `.xsd`), decided by the owner; the CLI keeps it as given |
 | Meaning of SNAPSHOT | Version qualifier (`1.0.0-SNAPSHOT`) |
 | Spring Boot with ph-oton | Works ([[ADR 0004\|ADR-0004-Spring-Boot-and-ph-oton]]) |
 | Versions | Spring Boot 4.2.0, ph-oton 10.9.0 (as phoss-ap), ph-schematron 11.x |
@@ -39,7 +40,6 @@
 
 | # | Question | Impact | Current assumption |
 |---|----------|--------|--------------------|
-| 1 | Lowercase the extension in the repository key (`My.XSD` becomes `.xsd`)? The CLI keeps it as given | Upload | Lowercase: a VES refers to lowercase extensions and macOS file systems are case-insensitive |
 | 2 | Two-step upload (temporary file) so that the SNAPSHOT confirmation does not need a second file selection? | Upload UX | One step with a confirmation checkbox |
 | 3 | Should the Upload page require only a role from the group assignment or also the admin shortcut? | Upload | `uploader` role; the administrators group has it |
 | 5 | `add-status` on a VES that already has a `.status`: refuse (history kept, the page points to the other operations) or replace wholesale? | VES status page | Refuse; the CLI needs `--overwrite` |

@@ -8,7 +8,7 @@ The UI has three layers: the guided wizard for the common case, a single VES sta
 | CLI | Options | UI | Notes |
 |-----|---------|----|-------|
 | `upload` + `ves add` (combined) | - | **Two wizards**: *Publish XSD* and *Publish Schematron/XSLT* (optional transpilation with ISO, SchXslt or SchXslt2, default SchXslt2); the VES is generated and uploaded last | Primary path; the user never writes VES XML. No EDIFACT |
-| `upload COORDINATE FILE` | `--expected-sha256`, `--overwrite`, `--allow-unknown-extension`, `--dry-run` | Raw upload page (advanced): coordinate, file, optional expected hash, "check only" | `--overwrite` is derived from the SNAPSHOT policy (ADR 0003); unknown extensions not offered |
+| `upload COORDINATE FILE` | `--expected-sha256`, `--overwrite`, `--allow-unknown-extension`, `--dry-run` | Raw upload page (advanced): coordinate, file, optional expected hash, "check only" | `--overwrite` is derived from the SNAPSHOT policy (ADR 0003); unknown extensions not offered; the file extension is lowercased in the repository key |
 | `validate FILE...` | - | Validate page (multi-file) and the dry-run step of every upload | Same validators, no write |
 | `exists`, `versions` | - | Repository browser | Versions from the ToC, ascending |
 | `ves add FILE` | `--expected-sha256`, `--overwrite`, `--dry-run` | Postponed, no priority | Raw upload of a hand-written `.ves`, coordinate taken from the file |
