@@ -43,3 +43,6 @@
 | 2 | Two-step upload (temporary file) so that the SNAPSHOT confirmation does not need a second file selection? | Upload UX | One step with a confirmation checkbox |
 | 3 | Should the Upload page require only a role from the group assignment or also the admin shortcut? | Upload | `uploader` role; the administrators group has it |
 | 4 | CSRF token on POST forms | Phase 8 | Reviewed in phase 8 |
+| 5 | `add-status` on a VES that already has a `.status`: refuse (history kept, the page points to the other operations) or replace wholesale? | VES status page | Refuse; the CLI needs `--overwrite` |
+| 6 | Should a hash mismatch of a `.status` file block changes (`PhiveUploader.setFailOnStatusHashMismatch`)? | VES status page | Warn and continue, as the CLI does by default |
+| 7 | The Browse page reads storages without the registry lock | Browse | To be added |

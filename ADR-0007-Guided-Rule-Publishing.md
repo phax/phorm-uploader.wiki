@@ -81,3 +81,14 @@ Uploading a complete `.status` file stays available as an advanced action on the
 * **References to built-in phive-rules VES:** the VES is loaded with its requirements at upload (ph-scuba-phive) and at phorm start/reload, both from one repository storage.
   Making phorm look like a read-only `IRepoStorage` was assessed and is not recommended (a built-in has no `.ves`); the proposal is a resolver hook in phive, see [[Upstream Tasks|Upstream-Tasks]] U4 and U5.
   The VESID list comes from phorm via phorm-client. Until these tasks are released the wizard offers only same-repository VES.
+
+## Implementation of the VES status page (phase 6)
+
+* `VesStatusService` runs under the registry read/write access and the per-repository write lock; it handles only VES that exist in the selected repository, never built-in ones.
+* Operations: status with history, deprecate, revert deprecation (`PhiveUploader.setVESNotDeprecated`, ph-scuba 1.2.0, U3), validity date (full ISO offset date-time, as the CLI), add-status, and `latest`, `latest-release`, `latest-active` (computed by `VESLoaderPseudoVersionResolver`, as the CLI).
+* Revert clears the deprecated flag, reason and replacement and adds the history item "Deprecation reverted"; `VesStatusContentValidatorSPI` accepts `deprecated=false`.
+* Status writes go directly to the repository (exempt from WORM, ADR 0003); the `.ves` stays byte-identical (tested).
+* The author in the history is the login name of the logged-in user.
+* Every write attempt is audited, also refused ones; every action needs a confirmation tick.
+* `add-status` also requires the VES to exist and refuses an existing `.status` (open question 5).
+* Raw uploads of `.ves` and `.status` stay refused on the Upload page (`ves add FILE` is postponed); the status page is the way to change a `.status`.
