@@ -1,7 +1,7 @@
 # User Guide
 
 Log in at `/secure`.
-What you see depends on your role: `viewer` reads, `uploader` additionally publishes and changes status, `admin` additionally manages users and sees the Administration menu.
+What you see depends on your role: `viewer` reads, `uploader` additionally publishes and changes status, `publisher` additionally reloads phorm, `admin` additionally manages users and sees the Administration menu.
 
 ## Pages
 
@@ -14,7 +14,7 @@ What you see depends on your role: `viewer` reads, `uploader` additionally publi
 | Publish XSD | uploader | Wizard: an XSD (or a ZIP with a `main` XSD) becomes a resource plus a generated VES |
 | Publish Schematron / XSLT | uploader | Wizard: a Schematron (or ZIP), transpiled or not, or an XSLT becomes a resource plus a generated VES |
 | VES status | viewer (read), uploader (write) | Status with history, deprecate, revert deprecation, validity date, add status, latest / latest-release / latest-active |
-| phorm status | viewer (read), uploader (reload) | phorm version, ready / starting / unreachable, VESID count, reload with `added` / `removed` |
+| phorm status | viewer (read), publisher (reload) | phorm version, ready / starting / unreachable, VESID count, reload with `added` / `removed` |
 | Account | everyone | Change the own password |
 | Administration | admin | Users, groups, roles, audit, system information and the other ph-oton pages |
 

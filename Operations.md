@@ -42,7 +42,7 @@ Mount two volumes: the application data (`/var/phorm-uploader/data`, `GLOBAL_DAT
 
 ## Security notes
 
-* Every secure page requires a login; the roles are `viewer`, `uploader` and `admin` ([[ADR 0002\|ADR-0002-Authentication]]).
+* Every secure page requires a login; the roles are `viewer`, `uploader`, `publisher` and `admin` ([[ADR 0002\|ADR-0002-Authentication]]).
 * All state-changing forms carry a session bound token (CSRF); responses carry `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and a CSP with `frame-ancestors`, `form-action` and `base-uri`.
 * Run behind HTTPS and set `phorm.uploader.security.hsts.enabled=true`.
 * Change the default administrator password (or set `phorm.uploader.admin.initial-password` before the first start); with `global.production=true` the application refuses to start otherwise.
