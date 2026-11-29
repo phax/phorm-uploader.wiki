@@ -90,7 +90,7 @@ Uploading a complete `.status` file stays available as an advanced action on the
 * Status writes go directly to the repository (exempt from WORM, ADR 0003); the `.ves` stays byte-identical (tested).
 * The author in the history is the login name of the logged-in user.
 * Every write attempt is audited, also refused ones; every action needs a confirmation tick.
-* `add-status` also requires the VES to exist and refuses an existing `.status` (open question 5).
+* `add-status` also requires the VES to exist and replaces an existing `.status` including its history (decided by the owner; the page warns upfront).
 * Raw uploads of `.ves` and `.status` stay refused on the Upload page (`ves add FILE` is postponed); the status page is the way to change a `.status`.
 
 ## Implementation of Wizard A (phase 6b)

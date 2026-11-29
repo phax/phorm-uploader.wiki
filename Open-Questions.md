@@ -6,6 +6,7 @@
 |----------|----------|
 | `.status` files and WORM | Exempt, mutable by definition ([[ADR 0003\|ADR-0003-WORM-Policy]]) |
 | Extension casing | Lowercased in the repository key (`My.XSD` becomes `.xsd`), decided by the owner; the CLI keeps it as given |
+| `add-status` on an existing `.status` | The UI replaces it (history included), decided by the owner; the page warns upfront; no `--overwrite` needed because status files are mutable |
 | Meaning of SNAPSHOT | Version qualifier (`1.0.0-SNAPSHOT`) |
 | Spring Boot with ph-oton | Works ([[ADR 0004\|ADR-0004-Spring-Boot-and-ph-oton]]) |
 | Versions | Spring Boot 4.2.0, ph-oton 10.9.0 (as phoss-ap), ph-schematron 11.x |
@@ -42,7 +43,6 @@
 |---|----------|--------|--------------------|
 | 2 | Two-step upload (temporary file) so that the SNAPSHOT confirmation does not need a second file selection? | Upload UX | One step with a confirmation checkbox |
 | 3 | Should the Upload page require only a role from the group assignment or also the admin shortcut? | Upload | `uploader` role; the administrators group has it |
-| 5 | `add-status` on a VES that already has a `.status`: refuse (history kept, the page points to the other operations) or replace wholesale? | VES status page | Refuse; the CLI needs `--overwrite` |
 | 6 | Should a hash mismatch of a `.status` file block changes (`PhiveUploader.setFailOnStatusHashMismatch`)? | VES status page | Warn and continue, as the CLI does by default |
 | 8 | Wizard A: base VES (`requires`) as a select list (costly on http/aws-s3, possible for localfs) instead of a validated text field? | Wizard A | Text field, same repository only until 6d |
 | 9 | Wizard A: VES metadata entries, classifier, `catalog` / `precondition` options of an XSD? | Wizard A | Not offered |
