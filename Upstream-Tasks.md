@@ -13,6 +13,7 @@ Each task names the blocking phase of the [[Implementation Plan|Implementation-P
 | U6 | phorm | Readiness API `GET /ready` (phorm has only `/ping` and `/status`) | phase 8 (phorm status on the status page) | Resolved: [phorm#26](https://github.com/phax/phorm/issues/26) (commit `0d9a590`) |
 | U7 | phorm-client | `isReady ()` for the phorm readiness API | phase 8 | Resolved: [phorm-client#2](https://github.com/phax/phorm-client/issues/2) (commit `73ea81e`) |
 | U8 | phorm-client | Maximum response size (default 10 MB) instead of the deprecated `EntityUtils.toByteArray` | phase 7 (the uploader sets it from `phorm.uploader.phorm.max-response-size`) | Resolved: [phorm-client#3](https://github.com/phax/phorm-client/issues/3) (commit `d539d75`) |
+| U9 | ph-schematron | Forward-port commit 31c4f667 (include resolver gets the including resource, only on `v10`) to master (11.x); needed for ZIP includes in Wizard B | phase 6c (ZIP with `<include>`) | Open: [ph-schematron#207](https://github.com/phax/ph-schematron/issues/207) |
 
 ## U1 - phive: Schematron in ZIP (reusable)
 

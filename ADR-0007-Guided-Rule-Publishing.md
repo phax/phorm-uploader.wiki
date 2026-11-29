@@ -104,3 +104,13 @@ Uploading a complete `.status` file stays available as an advanced action on the
 * Re-run: identical SHA-256 counts as done; different content for an existing release version is refused; a SNAPSHOT overwrite needs a confirmation.
 * Version suggestion: next major, minor and micro of the highest release version; SNAPSHOT and other qualifiers are ignored; `1.0.0` if there is no release.
 * Prefill: from an existing VES of the repository (only with an XSD in the same group); the version is not copied.
+
+## Implementation of Wizard B (phase 6c)
+
+* Mirrors Wizard A (check, publish, fingerprint, session-held file, one write lock, resource first and VES last, overlay pre-flight); the shared parts are `WizardSupport`, `AbstractWizardRequest` and `AbstractPageSecureWizard`.
+* Modes: Schematron as is (resource type `sch`, engine ISO / SchXslt / SchXslt2 in the VES, default SchXslt2), transpile (only the XSLT, type `xslt`, no engine, no `-sch` artefact) and XSLT as is.
+* A single `.sch` with an include is refused (use a ZIP); an XSLT with `xsl:include` / `xsl:import` is refused; every XSLT is compiled with Saxon without resolving anything from disk or network.
+* The audit entry records the SHA-256 of the uploaded file, the mode, the engine and the ph-schematron version.
+* Dependency: ph-schematron 11.1.0-SNAPSHOT (contains the in-memory conversion of #205) is imported before the ph-scuba BOM, which pulls 10.3.5.
+* Known gap: ZIPs whose Schematron contains `<include>` fail, because phive's `SchematronZipResolver` relies on a resolver method that exists only on the ph-schematron `v10` branch (U9, ph-schematron#207); ZIPs without includes work (abstract patterns, extends); three tests are disabled until then.
+* SchXslt and SchXslt2 output varies per run (generated ids): every transpiled XSLT gets a header comment with the input hash, engine and version, and an existing XSLT with the same header counts as already present (open question 13).

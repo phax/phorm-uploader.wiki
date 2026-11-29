@@ -51,3 +51,6 @@
 | 10 | Wizard A: the uploaded file is held in the HTTP session (max. upload size) between check and publish; a temporary file instead? | Wizard A | Session |
 | 11 | Single XSD with `import schemaLocation` (e.g. `xml.xsd`) is refused, a ZIP is needed | Wizard A | Refused |
 | 12 | ZIP limits: `ZipContentValidator` of ph-scuba keeps its own static limits, independent of `phorm.uploader.upload.zip.*` | Wizard A | Defaults aligned (50 MB, 10,000 entries) |
+| 13 | Wizard B: transpiled SchXslt / SchXslt2 XSLT differs per run (generated ids), so a re-run cannot rely on an identical SHA-256 | Wizard B | Every transpiled XSLT starts with a header comment (input SHA-256, engine, ph-schematron version); an existing XSLT with the same header counts as present |
+| 14 | Pinned ph-schematron 11.1.0-SNAPSHOT (needed for #205); a release containing it is required before a release of the uploader | Release | Snapshot for now |
+| 15 | ph-schematron engines cache compiled results by resource ID; check that phorm never reuses an ID for different content | Wizard B | The uploader derives IDs from the content hash |
