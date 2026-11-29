@@ -18,3 +18,4 @@
   * [[0005 Reuse ph-scuba|ADR-0005-Reuse-ph-scuba]]
   * [[0006 Repository configuration|ADR-0006-Repository-Configuration]]
   * [[0007 Guided rule publishing|ADR-0007-Guided-Rule-Publishing]]
+  * [[0008 Bilingual UI texts|ADR-0008-Bilingual-UI-Texts]]

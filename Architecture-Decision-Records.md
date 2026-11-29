@@ -10,5 +10,6 @@
 | [[0006\|ADR-0006-Repository-Configuration]] | Repository configuration via ph-diver repo config | Proposed |
 
 | [[0007\|ADR-0007-Guided-Rule-Publishing]] | Guided rule publishing and unified VES status page | Proposed |
+| [[0008\|ADR-0008-Bilingual-UI-Texts]] | Bilingual user interface (German and English) | Accepted |
 
 "Accepted" means decided by the project owner; "Proposed" means derived from the source code and awaiting confirmation.
