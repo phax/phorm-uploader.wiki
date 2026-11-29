@@ -1,4 +1,8 @@
 * [[Home]]
+* **Using**
+  * [[User Guide|User-Guide]]
+  * [[Configuration]]
+  * [[Operations]]
 * **Planning**
   * [[Architecture Overview|Architecture-Overview]]
   * [[Feature Mapping|Feature-Mapping]]

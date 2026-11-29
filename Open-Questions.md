@@ -42,10 +42,8 @@
 | 1 | Lowercase the extension in the repository key (`My.XSD` becomes `.xsd`)? The CLI keeps it as given | Upload | Lowercase: a VES refers to lowercase extensions and macOS file systems are case-insensitive |
 | 2 | Two-step upload (temporary file) so that the SNAPSHOT confirmation does not need a second file selection? | Upload UX | One step with a confirmation checkbox |
 | 3 | Should the Upload page require only a role from the group assignment or also the admin shortcut? | Upload | `uploader` role; the administrators group has it |
-| 4 | CSRF token on POST forms | Phase 8 | Reviewed in phase 8 |
 | 5 | `add-status` on a VES that already has a `.status`: refuse (history kept, the page points to the other operations) or replace wholesale? | VES status page | Refuse; the CLI needs `--overwrite` |
 | 6 | Should a hash mismatch of a `.status` file block changes (`PhiveUploader.setFailOnStatusHashMismatch`)? | VES status page | Warn and continue, as the CLI does by default |
-| 7 | The Browse page reads storages without the registry lock | Browse | To be added |
 | 8 | Wizard A: base VES (`requires`) as a select list (costly on http/aws-s3, possible for localfs) instead of a validated text field? | Wizard A | Text field, same repository only until 6d |
 | 9 | Wizard A: VES metadata entries, classifier, `catalog` / `precondition` options of an XSD? | Wizard A | Not offered |
 | 10 | Wizard A: the uploaded file is held in the HTTP session (max. upload size) between check and publish; a temporary file instead? | Wizard A | Session |
@@ -58,3 +56,6 @@
 | 17 | Must the uploader's repository IDs match phorm's? phorm reloads all repositories with one call; the mapping is a plain list `phorm.uploader.phorm.repositories` of phorm-backed repositories | phorm reload | Plain list, phorm repository ID shown for information |
 | 18 | `auto-reload=true` with an empty `repositories` list reloads nothing (the page says why); alternative: treat all repositories as phorm-backed | phorm reload | Reload nothing |
 | 19 | The phase 7 exit criterion (uploaded VES appears in `/api/get/vesids` after reload) is tested only against a fake phorm | Phase 7 | Verify against a real phorm before the first release |
+| 20 | Referrer policy is `same-origin` (conservative guess); `no-referrer` or `strict-origin-when-cross-origin` instead? | Phase 8 | `same-origin` |
+| 21 | Validate and probe forms also require the CSRF token, although they write nothing | Phase 8 | Uniform rule |
+| 22 | CI runs the full test suite on pull requests (about a minute) | CI | Full suite |
