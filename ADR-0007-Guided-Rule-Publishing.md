@@ -92,3 +92,15 @@ Uploading a complete `.status` file stays available as an advanced action on the
 * Every write attempt is audited, also refused ones; every action needs a confirmation tick.
 * `add-status` also requires the VES to exist and refuses an existing `.status` (open question 5).
 * Raw uploads of `.ves` and `.status` stay refused on the Upload page (`ves add FILE` is postponed); the status page is the way to change a `.status`.
+
+## Implementation of Wizard A (phase 6b)
+
+* Two steps: *Check* (no write) shows the preview (files, sizes, SHA-256, state per artefact, generated VES, version suggestion); *Publish* is accepted only for the exact input that passed the check (fingerprint of fields and file). The file is kept in the session between the steps.
+* Publish runs under one repository write lock, re-checks, writes the resource first and the VES last, always through `UploadService` (WORM, content checks, audit) plus an own audit entry of the wizard.
+* The VES is generated from the phive JAXB model (`VesType`, `VES1Marshaller`), versions as `1.0.0`; the same input gives the same bytes.
+* Pre-flight: because the resource is written before the VES, `PendingArtefactsOverlayStorage` presents the repository plus the not-yet-written resource to ph-scuba's own `.ves` checks (SPDX, requirement resolution, loader).
+* Single XSD: `include`, `import` with `schemaLocation`, `redefine` and `override` are refused (use a ZIP); a namespace-only `import` is allowed.
+* ZIP: read in memory with `InMemoryZipContent` and the limits `phorm.uploader.upload.zip.*`; `main` is required (or used automatically if the ZIP has exactly one XSD); every reference reachable from `main` must resolve inside the ZIP, absolute and external locations are refused.
+* Re-run: identical SHA-256 counts as done; different content for an existing release version is refused; a SNAPSHOT overwrite needs a confirmation.
+* Version suggestion: next major, minor and micro of the highest release version; SNAPSHOT and other qualifiers are ignored; `1.0.0` if there is no release.
+* Prefill: from an existing VES of the repository (only with an XSD in the same group); the version is not copied.

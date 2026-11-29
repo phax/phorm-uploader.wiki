@@ -46,3 +46,8 @@
 | 5 | `add-status` on a VES that already has a `.status`: refuse (history kept, the page points to the other operations) or replace wholesale? | VES status page | Refuse; the CLI needs `--overwrite` |
 | 6 | Should a hash mismatch of a `.status` file block changes (`PhiveUploader.setFailOnStatusHashMismatch`)? | VES status page | Warn and continue, as the CLI does by default |
 | 7 | The Browse page reads storages without the registry lock | Browse | To be added |
+| 8 | Wizard A: base VES (`requires`) as a select list (costly on http/aws-s3, possible for localfs) instead of a validated text field? | Wizard A | Text field, same repository only until 6d |
+| 9 | Wizard A: VES metadata entries, classifier, `catalog` / `precondition` options of an XSD? | Wizard A | Not offered |
+| 10 | Wizard A: the uploaded file is held in the HTTP session (max. upload size) between check and publish; a temporary file instead? | Wizard A | Session |
+| 11 | Single XSD with `import schemaLocation` (e.g. `xml.xsd`) is refused, a ZIP is needed | Wizard A | Refused |
+| 12 | ZIP limits: `ZipContentValidator` of ph-scuba keeps its own static limits, independent of `phorm.uploader.upload.zip.*` | Wizard A | Defaults aligned (50 MB, 10,000 entries) |
