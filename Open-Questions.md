@@ -37,4 +37,9 @@
 
 ## Open
 
-None.
+| # | Question | Impact | Current assumption |
+|---|----------|--------|--------------------|
+| 1 | Lowercase the extension in the repository key (`My.XSD` becomes `.xsd`)? The CLI keeps it as given | Upload | Lowercase: a VES refers to lowercase extensions and macOS file systems are case-insensitive |
+| 2 | Two-step upload (temporary file) so that the SNAPSHOT confirmation does not need a second file selection? | Upload UX | One step with a confirmation checkbox |
+| 3 | Should the Upload page require only a role from the group assignment or also the admin shortcut? | Upload | `uploader` role; the administrators group has it |
+| 4 | CSRF token on POST forms | Phase 8 | Reviewed in phase 8 |
