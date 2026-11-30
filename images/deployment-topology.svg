@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="490" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Deployment: phorm-uploader, the repository and phorm</text>
+
+  <!-- Browser -->
+  <rect x="20" y="70" width="150" height="80" rx="8" fill="#f3f3f3" stroke="#555" stroke-width="1.5"/>
+  <text x="95" y="102" text-anchor="middle" font-size="14" font-weight="bold">Browser</text>
+  <text x="95" y="122" text-anchor="middle" font-size="12">publishers, admins</text>
+  <text x="95" y="138" text-anchor="middle" font-size="12">(HTTPS)</text>
+  <line x1="170" y1="110" x2="258" y2="110" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="214" y="100" text-anchor="middle" font-size="11">login,</text>
+  <text x="214" y="127" text-anchor="middle" font-size="11">upload</text>
+
+  <!-- uploader -->
+  <rect x="260" y="50" width="280" height="190" rx="8" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="400" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a4f8a">phorm-uploader</text>
+  <text x="400" y="98" text-anchor="middle" font-size="12">Spring Boot + ph-oton, port 8080</text>
+  <text x="275" y="124" font-size="12">repositories.xml  (writable="true")</text>
+  <text x="275" y="144" font-size="12">PHORM_UPLOADER_REPOSITORY_CONFIG</text>
+  <text x="275" y="164" font-size="12">PHORM_UPLOADER_PHORM_URL / _TOKEN /</text>
+  <text x="275" y="180" font-size="12">_ADMIN_TOKEN / _REPOSITORIES</text>
+  <text x="275" y="204" font-size="12">volume /var/phorm-uploader/data</text>
+  <text x="275" y="220" font-size="12" fill="#555">(users, roles, audit: GLOBAL_DATAPATH)</text>
+
+  <!-- phorm -->
+  <rect x="740" y="50" width="220" height="190" rx="8" fill="#eaf6ea" stroke="#2f855a" stroke-width="2"/>
+  <text x="850" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#22643f">phorm</text>
+  <text x="850" y="98" text-anchor="middle" font-size="12">validation service, port 8080</text>
+  <text x="755" y="124" font-size="12">repositories.xml</text>
+  <text x="755" y="140" font-size="12" fill="#555">(phorm.repositories.file)</text>
+  <text x="755" y="164" font-size="12">phorm.api.requiredtoken</text>
+  <text x="755" y="184" font-size="12">phorm.api.admin.token</text>
+  <text x="755" y="208" font-size="12">loads all VES at startup</text>
+
+  <!-- uploader -> phorm -->
+  <line x1="540" y1="100" x2="738" y2="100" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="640" y="82" text-anchor="middle" font-size="11">POST /api/admin/</text>
+  <text x="640" y="95" text-anchor="middle" font-size="11" dy="-0">repositories/reload (admin token)</text>
+  <line x1="540" y1="170" x2="738" y2="170" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="640" y="150" text-anchor="middle" font-size="11">/ready, version, VESID list,</text>
+  <text x="640" y="163" text-anchor="middle" font-size="11">repositories (X-Token)</text>
+
+  <!-- shared volume -->
+  <path d="M400,330 v70 a160,16 0 0 0 320,0 v-70 a160,16 0 0 0 -320,0 a160,16 0 0 0 320,0" fill="#fff6dc" stroke="#b7791f" stroke-width="2"/>
+  <text x="560" y="362" text-anchor="middle" font-size="14" font-weight="bold" fill="#7b5410">Repository (localfs, shared volume)</text>
+  <text x="560" y="382" text-anchor="middle" font-size="12">toptoc-diver.xml, group/artefact/version/...</text>
+  <text x="560" y="398" text-anchor="middle" font-size="12">artefacts, toc-diver.xml, .status files</text>
+
+  <line x1="360" y1="240" x2="450" y2="318" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="335" y="285" text-anchor="end" font-size="12" font-weight="bold">read + write</text>
+  <text x="335" y="300" text-anchor="end" font-size="11">(the only writer)</text>
+  <line x1="820" y1="240" x2="690" y2="318" stroke="#333" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <text x="790" y="285" text-anchor="start" font-size="12" font-weight="bold">read-only</text>
+  <text x="790" y="300" text-anchor="start" font-size="11">(mount :ro)</text>
+
+  <!-- other repos -->
+  <rect x="20" y="330" width="230" height="86" rx="8" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="135" y="356" text-anchor="middle" font-size="13" font-weight="bold">http / aws-s3 repositories</text>
+  <text x="135" y="376" text-anchor="middle" font-size="11">writable by the uploader,</text>
+  <text x="135" y="392" text-anchor="middle" font-size="11">not readable by phorm</text>
+  <line x1="290" y1="240" x2="200" y2="326" stroke="#888" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+
+  <!-- clients of phorm -->
+  <rect x="740" y="470" width="220" height="64" rx="8" fill="#f3f3f3" stroke="#555" stroke-width="1.5"/>
+  <text x="850" y="496" text-anchor="middle" font-size="13" font-weight="bold">Your systems / CI</text>
+  <text x="850" y="516" text-anchor="middle" font-size="11">POST /api/validate/{vesid}</text>
+  <path d="M850,470 C850,380 905,330 905,244" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- legend -->
+  <text x="20" y="500" font-size="11" fill="#444">Two separate repository XML files describe the same directory:</text>
+  <text x="20" y="516" font-size="11" fill="#444">the uploader's with writable="true" (it writes), phorm's without (it only reads).</text>
+  <text x="20" y="532" font-size="11" fill="#444">Both use toptoc="diver-xml"; every path in an XML is the path inside that container.</text>
+</svg>

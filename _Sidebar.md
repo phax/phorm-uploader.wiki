@@ -2,6 +2,7 @@
 * **Using**
   * [[User Guide|User-Guide]]
   * [[Configuration]]
+  * [[Deployment]]
   * [[Operations]]
 * **Planning**
   * [[Architecture Overview|Architecture-Overview]]

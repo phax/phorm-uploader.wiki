@@ -10,6 +10,7 @@ Status: **early development** - phases 0 to 8 of the [[Implementation Plan|Imple
 
 * [[User Guide|User-Guide]]
 * [[Configuration]]
+* [[Deployment]] - how the uploader, the repository and phorm fit together, with the setup steps
 * [[Operations]] - health and readiness checks, Docker, backup, security notes
 
 ## Planning

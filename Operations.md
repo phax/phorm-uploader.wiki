@@ -1,5 +1,7 @@
 # Operations
 
+For the setup of the uploader together with the repository and phorm see [[Deployment]].
+
 ## Endpoints without login
 
 | Path | Purpose | Answer |

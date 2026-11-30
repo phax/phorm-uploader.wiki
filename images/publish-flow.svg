@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#fff"/>
+  <text x="450" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">What happens when a rule is published</text>
+
+  <g font-size="14" font-weight="bold" text-anchor="middle">
+    <rect x="30" y="44" width="150" height="34" rx="6" fill="#f3f3f3" stroke="#555"/><text x="105" y="66">Publisher</text>
+    <rect x="270" y="44" width="170" height="34" rx="6" fill="#e8f1fb" stroke="#2b6cb0"/><text x="355" y="66">phorm-uploader</text>
+    <rect x="530" y="44" width="150" height="34" rx="6" fill="#fff6dc" stroke="#b7791f"/><text x="605" y="66">Repository</text>
+    <rect x="770" y="44" width="110" height="34" rx="6" fill="#eaf6ea" stroke="#2f855a"/><text x="825" y="66">phorm</text>
+  </g>
+  <g stroke="#999" stroke-dasharray="4,4">
+    <line x1="105" y1="78" x2="105" y2="450"/><line x1="355" y1="78" x2="355" y2="450"/>
+    <line x1="605" y1="78" x2="605" y2="450"/><line x1="825" y1="78" x2="825" y2="450"/>
+  </g>
+  <g stroke="#333" stroke-width="1.8" fill="none" marker-end="url(#a)">
+    <line x1="105" y1="112" x2="353" y2="112"/>
+    <line x1="355" y1="168" x2="603" y2="168"/>
+    <line x1="353" y1="218" x2="107" y2="218"/>
+    <line x1="105" y1="262" x2="353" y2="262"/>
+    <line x1="355" y1="310" x2="603" y2="310"/>
+    <line x1="355" y1="352" x2="823" y2="352"/>
+    <line x1="823" y1="398" x2="357" y2="398"/>
+    <line x1="353" y1="432" x2="107" y2="432"/>
+  </g>
+  <g font-size="12">
+    <text x="115" y="104">1. Check (XSD / Schematron / ZIP, coordinate)</text>
+    <text x="365" y="152">2. Dry run: validate, WORM decision,</text>
+    <text x="365" y="166" dy="0">    existing files? (nothing is written)</text>
+    <text x="115" y="210">3. Preview: files, SHA-256, VES, problems</text>
+    <text x="115" y="254">4. Publish</text>
+    <text x="365" y="294">5. Lock repository, write resource,</text>
+    <text x="365" y="308">    then VES, update ToCs, audit</text>
+    <text x="365" y="344">6. Reload (auto-reload or button); phorm re-reads the repository</text>
+    <text x="375" y="390">7. phorm has reloaded all VES: added / removed</text>
+    <text x="115" y="424">8. Result with added / removed</text>
+  </g>
+</svg>
