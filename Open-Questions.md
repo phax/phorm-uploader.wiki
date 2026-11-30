@@ -8,6 +8,7 @@
 | Extension casing | Lowercased in the repository key (`My.XSD` becomes `.xsd`), decided by the owner; the CLI keeps it as given |
 | `add-status` on an existing `.status` | The UI replaces it (history included), decided by the owner; the page warns upfront; no `--overwrite` needed because status files are mutable |
 | Reload role | A separate role `publisher` (the administrators have it too); the role `uploader` alone cannot reload phorm manually, decided by the owner |
+| Single XSD with `import schemaLocation` (e.g. `xml.xsd`) | Refused, a ZIP is needed; confirmed by the owner |
 | Meaning of SNAPSHOT | Version qualifier (`1.0.0-SNAPSHOT`) |
 | Spring Boot with ph-oton | Works ([[ADR 0004\|ADR-0004-Spring-Boot-and-ph-oton]]) |
 | Versions | Spring Boot 4.2.0, ph-oton 10.9.0 (as phoss-ap), ph-schematron 11.x |
@@ -48,7 +49,6 @@
 | 8 | Wizard A: base VES (`requires`) as a select list (costly on http/aws-s3, possible for localfs) instead of a validated text field? | Wizard A | Text field, same repository only until 6d |
 | 9 | Wizard A: VES metadata entries, classifier, `catalog` / `precondition` options of an XSD? | Wizard A | Not offered |
 | 10 | Wizard A: the uploaded file is held in the HTTP session (max. upload size) between check and publish; a temporary file instead? | Wizard A | Session |
-| 11 | Single XSD with `import schemaLocation` (e.g. `xml.xsd`) is refused, a ZIP is needed | Wizard A | Refused |
 | 12 | ZIP limits: `ZipContentValidator` of ph-scuba keeps its own static limits, independent of `phorm.uploader.upload.zip.*` | Wizard A | Defaults aligned (50 MB, 10,000 entries); owner: make it customizable in ph-scuba - [ph-scuba#4](https://github.com/phax/ph-scuba/issues/4) |
 | 13 | Wizard B: transpiled SchXslt / SchXslt2 XSLT differs per run (generated ids), so a re-run cannot rely on an identical SHA-256 | Wizard B | Every transpiled XSLT starts with a header comment (input SHA-256, engine, ph-schematron version); an existing XSLT with the same header counts as present |
 | 14 | Pinned ph-schematron 11.1.0-SNAPSHOT (needed for #205); a release containing it is required before a release of the uploader | Release | Snapshot for now |
