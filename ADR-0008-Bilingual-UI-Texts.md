@@ -24,7 +24,8 @@ The pages and the menu of ph-oton itself (administration, login, change password
 
 * Texts with arguments use the `MessageFormat` syntax: `{0}`, `{1}` and **single quotes are doubled** (`''`).
   Texts without arguments are used as they are, so a single quote stays single there.
-* Arguments are passed as strings, so that numbers are not formatted with a grouping.
+* Arguments are passed as strings, so that numbers are not formatted with a grouping and nothing is boxed: `Integer.toString (n)`, `Long.toString (n)`.
+  `LocalizedMessage.of` refuses everything but a string or another `LocalizedMessage`.
 * A CLI command inside a sentence is passed as `{0}` and shown as code with `AbstractAppWebPage.divWithCode`.
 * The test `TextEnumsTest` checks every enum of the package: both languages exist, both use the same placeholders, and no placeholder is lost by a quote that is not doubled.
 
