@@ -12,7 +12,7 @@ The pages and the menu of ph-oton itself (administration, login, change password
 * Every text lives in an enum of the package `com.helger.phorm.uploader.text` that implements `IHasDisplayTextWithArgs`, is annotated `@Translatable` and creates its texts with `TextHelper.create_DE_EN (de, en)`.
 * One enum per page or service area (`ECommonText`, `ELayoutText`, `EValidateText`, ...), so that the enums stay small.
 * Languages: `de_DE` and `en_GB` are registered, the default is `en_GB`.
-  The user switches with the links "Deutsch" and "English" in the header, or with the request parameter `locale`; the choice is remembered for the session.
+  The user switches with the language drop down in the header (one entry per locale registered in the ph-oton locale manager, linked with `getLinkToMenuItem (Locale, String)`), or with the request parameter `locale`; the choice is remembered for the session.
 * Pages resolve texts with the display locale of the request (`aWPEC.getDisplayLocale ()`).
   The page name (and thereby the menu entry and the title) is passed as an enum constant to `AbstractAppWebPage`.
 * Messages of the services (the reason why something was refused, the outcome of an upload) are `LocalizedMessage` objects: a text enum constant plus arguments, or `LocalizedMessage.plain (...)` for texts of other libraries and exceptions, which are shown as they are.
