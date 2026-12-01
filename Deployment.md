@@ -124,16 +124,16 @@ A VESID must exist in only one repository of phorm and must not be a built-in VE
 
 ### 6. Start phorm and connect the uploader
 
-phorm is configured with Java system properties; setting `CATALINA_OPTS` replaces the value of its image, so the options of its Dockerfile must be repeated (see the phorm README):
+phorm reads its configuration through ph-config, so environment variables work like the uploader's: the key is upper-cased and every non-alphanumeric character becomes `_` (for example `phorm.api.requiredtoken` becomes `PHORM_API_REQUIREDTOKEN`).
+Prefer them over `-D` system properties: setting `CATALINA_OPTS` replaces the value of the phorm image, so its options would have to be repeated.
 
 ```shell
 docker run -d --name phorm -p 8081:8080 \
   -v /srv/phorm/custom-rules:/phorm/repositories/custom-rules:ro \
   -v /srv/phorm/config/phorm-repositories.xml:/phorm/repositories/repositories.xml:ro \
-  -e CATALINA_OPTS="-Djava.security.egd=file:/dev/urandom \
-    -Dphorm.api.requiredtoken=VALIDATION_TOKEN \
-    -Dphorm.api.admin.token=ADMIN_TOKEN \
-    -Dphorm.repositories.file=/phorm/repositories/repositories.xml" \
+  -e PHORM_API_REQUIREDTOKEN=VALIDATION_TOKEN \
+  -e PHORM_API_ADMIN_TOKEN=ADMIN_TOKEN \
+  -e PHORM_REPOSITORIES_FILE=/phorm/repositories/repositories.xml \
   phelger/phorm
 ```
 
@@ -199,11 +199,9 @@ services:
     image: phelger/phorm
     ports: [ "8081:8080" ]
     environment:
-      CATALINA_OPTS: >-
-        -Djava.security.egd=file:/dev/urandom
-        -Dphorm.api.requiredtoken=${VALIDATION_TOKEN}
-        -Dphorm.api.admin.token=${ADMIN_TOKEN}
-        -Dphorm.repositories.file=/phorm/repositories/repositories.xml
+      PHORM_API_REQUIREDTOKEN: ${VALIDATION_TOKEN}
+      PHORM_API_ADMIN_TOKEN: ${ADMIN_TOKEN}
+      PHORM_REPOSITORIES_FILE: /phorm/repositories/repositories.xml
     volumes:
       - rules:/phorm/repositories/custom-rules:ro
       - ./config/phorm-repositories.xml:/phorm/repositories/repositories.xml:ro
