@@ -73,9 +73,13 @@ Secrets never go into the XML.
 
 ### 3. Build and start phorm-uploader
 
+The image is built from a **released** version only: the `Dockerfile` downloads `phorm-uploader-<version>.jar` from the GitHub release of the tag `phorm-uploader-<version>`, a local build is never packaged.
+
 ```shell
 docker build --build-arg VERSION=0.1.0 -t phorm-uploader .
 ```
+
+Before the first release there is no such image; run the JAR from `mvn clean package` with the same environment variables instead (`java -jar target/phorm-uploader-<version>.jar`).
 
 ```shell
 docker run -d --name phorm-uploader -p 8080:8080 \
