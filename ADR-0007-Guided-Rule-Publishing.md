@@ -112,6 +112,6 @@ Uploading a complete `.status` file stays available as an advanced action on the
 * Modes: Schematron as is (resource type `sch`, engine ISO / SchXslt / SchXslt2 in the VES, default SchXslt2), transpile (only the XSLT, type `xslt`, no engine, no `-sch` artefact) and XSLT as is.
 * A single `.sch` with an include is refused (use a ZIP); an XSLT with `xsl:include` / `xsl:import` is refused; every XSLT is compiled with Saxon without resolving anything from disk or network.
 * The audit entry records the SHA-256 of the uploaded file, the mode, the engine and the ph-schematron version.
-* Dependency: ph-schematron 11.1.0-SNAPSHOT (contains the in-memory conversion of #205) is imported before the ph-scuba BOM, which pulls 10.3.5.
+* Dependency: ph-schematron 11.1.0-SNAPSHOT (contains the in-memory conversion of #205) is imported before the ph-scuba BOM, which pulls 10.3.6 (ph-scuba 1.2.1-SNAPSHOT, which also provides the per-uploader ZIP limits, the skipped `__MACOSX/` folder and the list of SPDX licenses).
 * Known gap: ZIPs whose Schematron contains `<include>` fail, because phive's `SchematronZipResolver` relies on a resolver method that exists only on the ph-schematron `v10` branch (U9, ph-schematron#207); ZIPs without includes work (abstract patterns, extends); three tests are disabled until then.
 * SchXslt and SchXslt2 output varies per run (generated ids): every transpiled XSLT gets a header comment with the input hash, engine and version, and an existing XSLT with the same header counts as already present (open question 13).

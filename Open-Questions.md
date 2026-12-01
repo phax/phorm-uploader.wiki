@@ -40,6 +40,7 @@
 | Read-only API token for CI | Not wanted for now: would need a mock phorm in CI and starts a general REST API topic |
 | Real phorm 3.0.0 (former question 19) | Verified on 2026-12-01 with the Docker image `phelger/phorm-arm64:3.0.0`: phorm started against an empty repository (no `toptoc-diver.xml`) and became ready, the uploader published an XSD (VES and resource), its auto-reload added the VES, and phorm validated a valid and an invalid XML with it ([[Deployment]]) |
 | Base VES input (former question 8) | A searchable select list (Select2) grouped into the VES of the repository and the rule sets built into phorm; any other `groupID:artifactID:version` can be typed and confirmed. The native `<datalist>` was replaced because browsers handle it differently. |
+| ZIP limits in ph-scuba (former question 12) | Resolved with ph-scuba 1.2.1 ([ph-scuba#4](https://github.com/phax/ph-scuba/issues/4)): the limits `phorm.uploader.upload.zip.*` are passed per uploader (`ScubaUploaderSettings.setZipWalkerSettings`) to every content check and upload, not set process wide |
 
 ## Open
 
@@ -50,7 +51,6 @@
 | 6 | Should a hash mismatch of a `.status` file block changes (`PhiveUploader.setFailOnStatusHashMismatch`)? | VES status page | Warn and continue, as the CLI does by default |
 | 9 | Wizard A: VES metadata entries, classifier, `catalog` / `precondition` options of an XSD? | Wizard A | Not offered |
 | 10 | Wizard A: the uploaded file is held in the HTTP session (max. upload size) between check and publish; a temporary file instead? | Wizard A | Session |
-| 12 | ZIP limits: `ZipContentValidator` of ph-scuba keeps its own static limits, independent of `phorm.uploader.upload.zip.*` | Wizard A | Defaults aligned (50 MB, 10,000 entries); owner: make it customizable in ph-scuba - [ph-scuba#4](https://github.com/phax/ph-scuba/issues/4) |
 | 13 | Wizard B: transpiled SchXslt / SchXslt2 XSLT differs per run (generated ids), so a re-run cannot rely on an identical SHA-256 | Wizard B | Every transpiled XSLT starts with a header comment (input SHA-256, engine, ph-schematron version); an existing XSLT with the same header counts as present |
 | 14 | Pinned ph-schematron 11.1.0-SNAPSHOT (needed for #205); a release containing it is required before a release of the uploader | Release | Snapshot for now |
 | 15 | ph-schematron engines cache compiled results by resource ID; check that phorm never reuses an ID for different content | Wizard B | The uploader derives IDs from the content hash |

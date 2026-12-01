@@ -15,8 +15,8 @@ phorm 3.0.0 and phorm-client 1.1.0 are released (2026-11-29); the uploader uses 
 | U7 | phorm-client | `isReady ()` for the phorm readiness API | phase 8 | Resolved: [phorm-client#2](https://github.com/phax/phorm-client/issues/2) (commit `73ea81e`) |
 | U8 | phorm-client | Maximum response size (default 10 MB) instead of the deprecated `EntityUtils.toByteArray` | phase 7 (the uploader sets it from `phorm.uploader.phorm.max-response-size`) | Resolved: [phorm-client#3](https://github.com/phax/phorm-client/issues/3) (commit `d539d75`) |
 | U9 | ph-schematron | Forward-port commit 31c4f667 (include resolver gets the including resource, only on `v10`) to master (11.x); needed for ZIP includes in Wizard B | phase 6c (ZIP with `<include>`) | Closed upstream on 2026-11-30: [ph-schematron#207](https://github.com/phax/ph-schematron/issues/207); the 3 tests of the uploader that are disabled for it are still to be re-checked |
-| U10 | ph-scuba | `ZipContentValidator` ignores the folder `__MACOSX/` of ZIPs created on macOS (the uploader removes it from XSD ZIPs itself until then) | Publish XSD with a ZIP from macOS | Open: [ph-scuba#5](https://github.com/phax/ph-scuba/issues/5) |
-| U11 | ph-scuba-phive | `SPDXHelper` lists all SPDX licenses (the uploader reads the resource `external/codelists/spdx.xml` itself until then) | SPDX drop-down of the wizards | Open: [ph-scuba#6](https://github.com/phax/ph-scuba/issues/6) |
+| U10 | ph-scuba | `ZipContentValidator` ignores the folder `__MACOSX/` of ZIPs created on macOS | Publish XSD with a ZIP from macOS | Resolved: [ph-scuba#5](https://github.com/phax/ph-scuba/issues/5) (ph-scuba 1.2.1) |
+| U11 | ph-scuba-phive | `SPDXHelper.getAllSpdxEntries ()` lists all SPDX licenses | SPDX drop-down of the wizards | Resolved: [ph-scuba#6](https://github.com/phax/ph-scuba/issues/6) (ph-scuba 1.2.1) |
 
 ## U1 - phive: Schematron in ZIP (reusable)
 

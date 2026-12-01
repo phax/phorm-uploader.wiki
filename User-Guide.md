@@ -59,8 +59,8 @@ Use a ZIP when an XSD or Schematron includes other files.
 The `main` file is named in the form (or taken automatically if the ZIP contains exactly one candidate); all references must resolve inside the ZIP.
 Limits: 10 MB per upload and 50 MB unzipped / 10,000 entries by default ([[Configuration]]).
 A ZIP that was created on macOS contains the folder `__MACOSX/` with metadata files that have the name and extension of the real files (`__MACOSX/._schema.xsd`).
-This folder is ignored: the entries are not taken as XML Schemas or Schematrons.
-For Publish XSD they are also removed from the ZIP before it is checked and stored, so the stored ZIP, its SHA-256 in the preview and the audit record refer to the cleaned ZIP; the preview says how many entries were dropped.
+This folder is ignored: the entries are not taken as XML Schemas or Schematrons and the content check of ph-scuba skips them.
+The ZIP itself is stored as uploaded; for Publish XSD the preview says how many such entries it contains.
 Schematron includes inside a ZIP are not supported yet ([[Upstream Tasks\|Upstream-Tasks]] U9).
 
 ### Schematron modes
