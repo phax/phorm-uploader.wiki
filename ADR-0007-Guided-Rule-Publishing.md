@@ -7,6 +7,7 @@ Status: Proposed
 Users of the CLI must write the VES XML and upload resources and VES in separate steps.
 The target users should be able to upload a Schematron file and get a working VES created in the background.
 A VES (`urn:com:helger:phive:ves:v1.0`, `ves-1.0.xsd` in phive-ves-model) consists of: `groupId`, `artifactId`, `version`, `name`, optional `released`, `license`*, `metadata`*, an optional `requires` (one VES, with optional namespaces and output customisation), optional `partialRequires`, and then exactly one of `xsd`, `schematron`+ (each with `resource`, optional `engine`, precondition, namespaces, input options) or `edifact`.
+phive has no wiki: the VES format is documented in the annotations of `ves-1.0.xsd` and in the [phive README](https://github.com/phax/phive#readme).
 The example repository of phorm builds a rule set as VES `order` (XSD only, resource `order-xsd`) plus VES `order-rules` (`requires` `order`, Schematron resource `order-sch`).
 
 ## Decision
