@@ -40,14 +40,27 @@ Design: [[ADR 0008|ADR-0008-Bilingual-UI-Texts]].
 3. Select the file (XSD / ZIP for Publish XSD; `.sch` / ZIP / `.xslt` and the mode for Publish Schematron / XSLT).
 4. **Check**: nothing is written; the preview shows every file with SHA-256, whether it exists already, the WORM decision, the generated VES and every problem found (unresolved includes, compile errors, VES content check).
 5. **Publish**: the resource is written first and the VES last; if something fails halfway, run it again - artefacts that already exist with the same content count as done.
-6. Optionally pick a base VES (`requires`) from the same repository or, with phorm configured, a built-in VES.
+6. Optionally pick a base VES (`requires`) from the same repository or, with phorm configured, a built-in VES (see "Optional fields" below).
 7. If phorm is configured, reload it (automatic with `auto-reload`, otherwise the button) and check the `added` list.
+
+### Optional fields
+
+* **Release date:** a date picker; the date is shown in the format of the selected language and stored as `yyyy-MM-dd`.
+  You can also type it.
+* **License SPDX ID:** a searchable drop-down list of all SPDX licenses; "not applicable" (the default) writes no SPDX ID.
+  The license name is taken from the SPDX list; without an SPDX ID you can enter the name yourself.
+* **Base VES:** a searchable drop-down list, grouped into "this repository" and "built into phorm" (the latter needs a configured phorm).
+  Type a part of the VESID to find it.
+  Another VES that is not listed can be typed completely as `groupID:artifactID:version` and confirmed with Enter.
 
 ### ZIP files
 
 Use a ZIP when an XSD or Schematron includes other files.
 The `main` file is named in the form (or taken automatically if the ZIP contains exactly one candidate); all references must resolve inside the ZIP.
 Limits: 10 MB per upload and 50 MB unzipped / 10,000 entries by default ([[Configuration]]).
+A ZIP that was created on macOS contains the folder `__MACOSX/` with metadata files that have the name and extension of the real files (`__MACOSX/._schema.xsd`).
+This folder is ignored: the entries are not taken as XML Schemas or Schematrons.
+For Publish XSD they are also removed from the ZIP before it is checked and stored, so the stored ZIP, its SHA-256 in the preview and the audit record refer to the cleaned ZIP; the preview says how many entries were dropped.
 Schematron includes inside a ZIP are not supported yet ([[Upstream Tasks\|Upstream-Tasks]] U9).
 
 ### Schematron modes

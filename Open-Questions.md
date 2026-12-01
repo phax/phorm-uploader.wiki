@@ -39,6 +39,7 @@
 | Scope of `/ready` | Ready when the repository configuration was read, at least one repository is open and the ph-oton user and audit data is usable; phorm reachability and the writability of single repositories are not part of it (shown on the status pages); JSON `{"ready":true/false}`, HTTP 200/503, no reason, configurable time limit |
 | Read-only API token for CI | Not wanted for now: would need a mock phorm in CI and starts a general REST API topic |
 | Real phorm 3.0.0 (former question 19) | Verified on 2026-12-01 with the Docker image `phelger/phorm-arm64:3.0.0`: phorm started against an empty repository (no `toptoc-diver.xml`) and became ready, the uploader published an XSD (VES and resource), its auto-reload added the VES, and phorm validated a valid and an invalid XML with it ([[Deployment]]) |
+| Base VES input (former question 8) | A searchable select list (Select2) grouped into the VES of the repository and the rule sets built into phorm; any other `groupID:artifactID:version` can be typed and confirmed. The native `<datalist>` was replaced because browsers handle it differently. |
 
 ## Open
 
@@ -47,7 +48,6 @@
 | 2 | Two-step upload (temporary file) so that the SNAPSHOT confirmation does not need a second file selection? | Upload UX | One step with a confirmation checkbox |
 | 3 | Should the Upload page require only a role from the group assignment or also the admin shortcut? | Upload | `uploader` role; the administrators group has it |
 | 6 | Should a hash mismatch of a `.status` file block changes (`PhiveUploader.setFailOnStatusHashMismatch`)? | VES status page | Warn and continue, as the CLI does by default |
-| 8 | Wizard A: base VES (`requires`) as a select list (costly on http/aws-s3, possible for localfs) instead of a validated text field? | Wizard A | Text field, same repository only until 6d |
 | 9 | Wizard A: VES metadata entries, classifier, `catalog` / `precondition` options of an XSD? | Wizard A | Not offered |
 | 10 | Wizard A: the uploaded file is held in the HTTP session (max. upload size) between check and publish; a temporary file instead? | Wizard A | Session |
 | 12 | ZIP limits: `ZipContentValidator` of ph-scuba keeps its own static limits, independent of `phorm.uploader.upload.zip.*` | Wizard A | Defaults aligned (50 MB, 10,000 entries); owner: make it customizable in ph-scuba - [ph-scuba#4](https://github.com/phax/ph-scuba/issues/4) |
