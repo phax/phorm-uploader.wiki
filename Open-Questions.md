@@ -38,6 +38,7 @@
 | Health | `/ping` = health check, `/ready` = readiness check, like phoss-smp (scope: see next row) |
 | Scope of `/ready` | Ready when the repository configuration was read, at least one repository is open and the ph-oton user and audit data is usable; phorm reachability and the writability of single repositories are not part of it (shown on the status pages); JSON `{"ready":true/false}`, HTTP 200/503, no reason, configurable time limit |
 | Read-only API token for CI | Not wanted for now: would need a mock phorm in CI and starts a general REST API topic |
+| Real phorm 3.0.0 (former question 19) | Verified on 2026-12-01 with the Docker image `phelger/phorm-arm64:3.0.0`: phorm started against an empty repository (no `toptoc-diver.xml`) and became ready, the uploader published an XSD (VES and resource), its auto-reload added the VES, and phorm validated a valid and an invalid XML with it ([[Deployment]]) |
 
 ## Open
 
@@ -55,7 +56,6 @@
 | 15 | ph-schematron engines cache compiled results by resource ID; check that phorm never reuses an ID for different content | Wizard B | The uploader derives IDs from the content hash |
 | 17 | Must the uploader's repository IDs match phorm's? phorm reloads all repositories with one call; the mapping is a plain list `phorm.uploader.phorm.repositories` of phorm-backed repositories | phorm reload | Plain list, phorm repository ID shown for information |
 | 18 | `auto-reload=true` with an empty `repositories` list reloads nothing (the page says why); alternative: treat all repositories as phorm-backed | phorm reload | Reload nothing |
-| 19 | The phase 7 exit criterion (uploaded VES appears in `/api/get/vesids` after reload) is tested only against a fake phorm | Phase 7 | Verify against a real phorm 3.0.0 (released) before the first release |
 | 20 | Referrer policy is `same-origin` (conservative guess); `no-referrer` or `strict-origin-when-cross-origin` instead? | Phase 8 | `same-origin` |
 | 21 | Validate and probe forms also require the CSRF token, although they write nothing | Phase 8 | Uniform rule |
 | 22 | CI runs the full test suite on pull requests (about a minute) | CI | Full suite |

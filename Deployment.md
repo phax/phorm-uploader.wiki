@@ -170,11 +170,12 @@ curl -d "@example.xml" -H "Content-Type: application/xml" -H "X-Token: VALIDATIO
 
 phorm needs `toptoc-diver.xml` in every repository it loads, and a new repository does not have it until the first upload.
 Therefore: **start the uploader first, publish the first rule, then start phorm** (or reload it).
-If phorm is started against a directory without `toptoc-diver.xml`, its README says it does not become ready until a reload succeeds; this exact case was not tested here.
+phorm 3.0.0 was also tried against an empty directory without `toptoc-diver.xml`: it logged "Repository does not have a Top-ToC yet", found 0 VES and became ready, so the order is a recommendation and not a requirement.
 
 ## Docker Compose example
 
-An example of the same topology; it was **not run** and only shows how the pieces fit.
+An example of the same topology; the Compose file itself was **not run**.
+The `docker run` command of phorm in step 6 (with the environment variables) was run with the image `phelger/phorm-arm64:3.0.0`, together with the uploader started as a local jar.
 
 ```yaml
 services:
