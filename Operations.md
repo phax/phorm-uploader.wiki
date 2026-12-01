@@ -33,6 +33,7 @@ readinessProbe:
 
 The image `phorm-uploader` runs the executable JAR on port 8080.
 It is built from a released version only: the `Dockerfile` downloads `phorm-uploader-<version>.jar` from the GitHub release of the tag `phorm-uploader-<version>` (`docker build --build-arg VERSION=<version> .`); a local build is never used, so that no local files end up in the image.
+`docker/build-all.sh [version]` builds the image `phelger/phorm-uploader` for linux/amd64 and linux/arm64 and pushes it, tagged `<version>` and `latest`.
 Mount two volumes: the application data (`/var/phorm-uploader/data`, `GLOBAL_DATAPATH`) and the repositories (the same volume phorm reads, see [[ADR 0001\|ADR-0001-Shared-Volume-Topology]]), and point `PHORM_UPLOADER_REPOSITORY_CONFIG` at the repository configuration XML.
 
 ## Backup

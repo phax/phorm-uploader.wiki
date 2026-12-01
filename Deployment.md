@@ -74,8 +74,7 @@ Secrets never go into the XML.
 ### 3. Build and start phorm-uploader
 
 ```shell
-mvn clean install
-docker build -t phorm-uploader .
+docker build --build-arg VERSION=0.1.0 -t phorm-uploader .
 ```
 
 ```shell
