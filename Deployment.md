@@ -79,6 +79,8 @@ The image is built from a **released** version only: the `Dockerfile` downloads 
 docker build --build-arg VERSION=0.1.0 -t phorm-uploader .
 ```
 
+The maintainer's multi-architecture build (linux/amd64 and linux/arm64, pushed as `phelger/phorm-uploader:<version>` and `latest`) is `docker/build-all.sh [version]`; run it from the `docker` folder.
+
 Before the first release there is no such image; run the JAR from `mvn clean package` with the same environment variables instead (`java -jar target/phorm-uploader-<version>.jar`).
 
 ```shell
