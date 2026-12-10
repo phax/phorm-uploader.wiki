@@ -19,7 +19,8 @@ In ph-diver `SNAPSHOT` is a *version qualifier* (`1.0.0-SNAPSHOT`, represented a
 
 ## `.status` files are exempt
 
-`PhiveUploader.addVESStatus`, `setVESDeprecated` and `setVESValidityDate` replace an existing `.status` file by writing directly to the repository, deliberately independent of the overwrite setting; the file keeps an appended history.
+`PhiveUploader.setVESDeprecated` and `setVESValidityDate` replace an existing `.status` file by writing directly to the repository, deliberately independent of the overwrite setting; the file keeps an appended history.
+Since ph-scuba 2.0.0, `PhiveUploader.addVESStatus` replaces an existing `.status` file only if overwriting is enabled (phorm-uploader enables it when a status exists) and the history of the uploaded status starts with the unchanged history of the existing one (otherwise `HISTORY_MODIFIED`, shown as "Refused"): history items may only be added.
 Decision (owner): `.status` files are mutable by definition and exempt from the SNAPSHOT rule.
 The `.ves` and all other artefacts stay strictly WORM.
 "SNAPSHOT" means the version qualifier (`1.0.0-SNAPSHOT`), not the 4th coordinate part (confirmed by the owner).
